@@ -1,0 +1,50 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Publication and formal language. The Recommendation of 1 December 2008
+# defines one language. The errata document amends that recommendation.
+# Reference rows are in ontology/foundational.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/smil#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 language"@en ;
+    rdfs:comment "The recommendation, the language it defines, and the errata that amend it."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:Smil30Recommendation a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "SMIL 3.0 recommendation"@en ;
+    skos:definition "A W3C Recommendation that states Synchronized Multimedia Integration Language 3.0."@en ;
+    cov:clauseNumber "1.6" .
+
+smil:SmilLanguage a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage, gufo:AbstractIndividual ;
+    owl:disjointWith gufo:Object ;
+    rdfs:label "SMIL language"@en ;
+    skos:definition "The formal language defined by the SMIL 3.0 Recommendation of 1 December 2008."@en ;
+    cov:clauseNumber "1.6" .
+
+smil:smil30Recommendation a smil:Smil30Recommendation ;
+    markup:defines smil:smilLanguage ;
+    rdfs:label "SMIL 3.0 Recommendation of 1 December 2008"@en .
+
+smil:smilLanguage a smil:SmilLanguage ;
+    rdfs:label "SMIL 3.0"@en .
+
+smil:smil30Errata a markup:Erratum ;
+    markup:amends smil:smil30Recommendation ;
+    rdfs:label "Errata for the SMIL 3.0 Recommendation"@en ;
+    rdfs:comment "The errata document amends the recommendation. It is not a second publication kind."@en .
+
+smil:smilNamespace a owl:NamedIndividual ;
+    rdfs:label "SMIL namespace"@en ;
+    rdfs:comment "The namespace name http://www.w3.org/ns/SMIL that host-language documents use. The namespace grammar is a citation, not an import."@en ;
+    cov:clauseNumber "2.5.1" .

@@ -1,0 +1,123 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom. This spine declares no domain class.
+# Synchronized Multimedia Integration Language (SMIL) 3.0, W3C Recommendation,
+# 1 December 2008. Pinned text: references/REC-SMIL3-20081201.html, the
+# single-file packaging of that Recommendation. The errata document is
+# references/REC-smil30-errata.html. This spine imports gUFO and markup only.
+#
+# XML 1.1, 16 August 2006. Appendix E [XML11]. Scalability framework document
+# conformance says a conformant document conforms to XML 1.1, and the note in
+# that section says SMIL 3.0 conforms to both XML 1.1 and XML 1.0, with XML 1.1
+# the definitive reference because it is newer, and that SMIL 3.0 uses no
+# XML 1.1-only feature except character processing in IRIs and xml:id values.
+# https://hiltonroscoe.com/ns/gufo/xml11# models XML 1.1 (Second Edition),
+# 16 August 2006. The dates name that edition. This owner axiom is false of
+# smil:SmilDocument: xml11:Document obeys the XML 1.1 character rules, including
+# NEL as a character and as a line ending (hasCharacterRules value
+# xml11:xml11CharacterRules). A SMIL document may conform as XML 1.0, whose
+# character rules do not treat NEL that way. Related, different identity.
+# ontology/alignment.ttl states markup:alignsWith. Not a subclass. Not an import.
+#
+# XML 1.0, 16 August 2006. Appendix E [XML10]. That date is the Fourth Edition.
+# https://hiltonroscoe.com/ns/gufo/xml# models XML 1.0 (Fifth Edition,
+# 26 November 2008). T2. Citation in ontology/references.ttl. The Fifth Edition
+# document axiom that a document has exactly one document type is not what
+# section 2.7 states: profile requirements are in the specification, and the
+# DTD section is informative. Not an import. Not a subclass. Alignment is the
+# same module.
+#
+# Namespaces in XML 1.1, 4 February 2004. Appendix E [XML-NS].
+# https://hiltonroscoe.com/ns/gufo/xmlns11# models Namespaces in XML 1.1
+# (Second Edition), 16 August 2006. T2. Citation. Not an import. Not a subclass.
+# https://hiltonroscoe.com/ns/gufo/xmlns# models Namespaces in XML 1.0
+# (Third Edition, 8 December 2009), a different document. Not an import.
+#
+# XML Base, 27 June 2001. Appendix E [XMLBase].
+# https://hiltonroscoe.com/ns/gufo/xmlbase# models XML Base (Second Edition),
+# 28 January 2009. T2. Citation. Not an import. The base is a quality in
+# ontology/structure.ttl. Alignment does not subclass xmlbase:BaseUri.
+#
+# xml:id Version 1.0, 9 September 2005. Appendix E [XML-ID].
+# https://hiltonroscoe.com/ns/gufo/xmlid# models that recommendation.
+# The edition strings match. T5, same construct. No owner axiom of
+# xmlid:XmlIdAttribute is false of the identity attribute SMIL uses:
+# it is an intrinsic mode named xml:id. ontology/structure.ttl imports
+# https://hiltonroscoe.com/ns/gufo/xmlid#processing and uses that class.
+# This spine does not import it. No second xml:id class is declared.
+#
+# RFC 3987, January 2005. Appendix E [IRI].
+# https://hiltonroscoe.com/ns/gufo/iri# models RFC 3987, January 2005.
+# The edition strings match. T5, same construct. No IRI axiom is false of a
+# SMIL media reference: the reference is an identifier in that grammar.
+# ontology/media.ttl imports https://hiltonroscoe.com/ns/gufo/iri# and uses
+# iri:IRI. It does not declare a second IRI class. This spine does not import it.
+# That ontology imports https://hiltonroscoe.com/ns/gufo/uri#. This repository
+# does not import the URI spine on its own.
+#
+# Uniform Resource Identifiers (URI): Generic Syntax, August 1998. Appendix E
+# [URI] notes that RFC 2396 was obsoleted by RFC 3986 and gives the RFC 3986 URL.
+# https://hiltonroscoe.com/ns/gufo/uri# models RFC 3986, STD 66, January 2005.
+# The cited string is not that modeled edition. T2. Citation. Not an import.
+#
+# CSS2, 12 May 1998. Appendix E [CSS2]. No ontology of that edition is on main.
+# gufo-css-core is a wave-10 repository and is not imported. T4. Citation.
+# The cascade is recorded on leaf 16.4-css. No CSS class is declared.
+#
+# HTML 4.01, 24 December 1999. Appendix E [HTML4]. gufo-html is wave 10 and
+# models a later edition. T4. Citation. Not an import.
+#
+# XSL 1.1, 5 December 2006. Appendix E [XSL11]. No ontology. T4. Citation.
+#
+# SMIL 1.0, 15 June 1998; SMIL 2.0 Second Edition, 7 January 2005; SMIL 2.1,
+# 13 December 2005. Earlier editions. The SMIL 2.1 module entries in Appendix E
+# are parts of that one recommendation. T4. Citation. This module is SMIL 3.0.
+# No class of those editions is declared.
+#
+# RFC 959 (October 1985), RFC 2068 (January 1997), RFC 2326 (April 1998),
+# RFC 2119 (March 1997), and Authoritative Metadata (25 February 2004).
+# T4. Citation. No protocol class and no keyword class.
+#
+# Section 13.3 is informative. It names XPath 1.0, XForms 1.0, XSLT 1.0,
+# XSLT 2.0, and DISelect 1.0 as sources the state modules borrow from.
+# XForms is wave 10. None of those ontologies is imported. T4. Citation.
+# The expr evaluation is recorded. No XPath class is declared.
+#
+# Section 2.7 is informative and names XHTML Modularization. That repository
+# is wave 10. T4. Citation. Not an import.
+#
+# Section 9.4 discusses XPointer, XLink, XML Base, and XHTML. XML Base is the
+# T2 row above. The others are citations. gufo-xlink11 is not imported:
+# a SMIL hyperlink is a relator, and the anchor element is not that relator.
+#
+# Section 15 names a SMIL DOM. gufo-dom is wave 10. T4. Citation. Not an import.
+# The IDL is recorded.
+#
+# gUFO and markup are the spine imports. They are not reference-table rows.
+
+<https://hiltonroscoe.com/ns/gufo/smil#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-SMIL 3.0 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for Synchronized Multimedia Integration Language (SMIL) 3.0,
+        W3C Recommendation, 1 December 2008.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Reference decisions are in the leading comment
+        and repeated in the module that states the axiom.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        smil:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+smil:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

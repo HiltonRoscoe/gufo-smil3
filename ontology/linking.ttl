@@ -1,0 +1,70 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Linking. A SMIL hyperlink is a relator. The anchor element is not that relator.
+# XLink is not imported. Traversal is an event.
+
+<https://hiltonroscoe.com/ns/gufo/smil#linking> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 linking"@en ;
+    rdfs:comment "Hyperlinks, anchors, and traversal. No XLink import."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:Hyperlink a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    owl:disjointWith smil:AnchorElement, smil:LinkElement, smil:AreaElement, smil:Traversal ;
+    rdfs:label "hyperlink"@en ;
+    skos:definition "A one-way link from an anchor to a target."@en ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The link is not the a element and not the area element. Section 9.7 describes uni-directional single-headed in-line links."@en ;
+    cov:clauseNumber "9.7" .
+
+smil:AnchorElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    owl:disjointWith smil:Hyperlink ;
+    rdfs:label "anchor element"@en ;
+    skos:definition "An element that carries a hyperlink."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "9.7" .
+
+smil:LinkElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnchorElement, smil:SmilElement ;
+    rdfs:label "a element"@en ;
+    skos:definition "An anchor whose element name is a."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "9.7" .
+
+smil:AreaElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnchorElement, smil:SmilElement ;
+    owl:disjointWith smil:LinkElement ;
+    rdfs:label "area element"@en ;
+    skos:definition "An anchor whose element name is area."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "9.7" .
+
+smil:Traversal a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith smil:Hyperlink, smil:AnchorElement ;
+    rdfs:label "link traversal"@en ;
+    skos:definition "The activation of one hyperlink."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Activation is not the relator."@en ;
+    cov:clauseNumber "9.7" .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:sampleAnchor a smil:LinkElement ;
+    smil:hasElementType smil:LinkElement ;
+    rdfs:label "sample anchor"@en .
+
+smil:sampleLink a smil:Hyperlink ;
+    gufo:mediates smil:sampleAnchor, smil:sampleVideo ;
+    rdfs:label "sample hyperlink"@en .
+
+smil:sampleTraversal a smil:Traversal ;
+    rdfs:label "sample traversal"@en .

@@ -1,0 +1,220 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+
+# One registry entry for each leaf in ontology/clauses.ttl.
+
+smil:Coverage-Clause-1-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.6 assigns RFC 2119 meanings to the requirement keywords. Those meanings stay with the citation of RFC 2119, and this ontology declares no keyword class."@en .
+
+smil:Coverage-Clause-2-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media type application/smil+xml is an IANA registration. OWL 2 DL has no construct for that registry."@en .
+
+smil:Coverage-Clause-2-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Module identifiers are a registry of URIs, including the BasicTimeContainers identifier. OWL 2 DL has no construct for that registry."@en .
+
+smil:Coverage-Clause-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2.6 places host-language and document conformance in the scalability framework. Those situations are encoded at clause 16.4."@en .
+
+smil:Coverage-Clause-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2.7 describes DTD parameter-entity expansion. That expansion is an XML parser step, and OWL 2 DL has no construct for it. Profile requirements stay in the specification."@en .
+
+smil:Coverage-Clause-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#SmilElement> .
+
+smil:Coverage-Clause-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute> .
+
+smil:Coverage-Clause-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#MediaObject> .
+
+smil:Coverage-Clause-4-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "clipBegin and clipEnd are media-clock grammars. OWL 2 DL has no construct for those productions."@en .
+
+smil:Coverage-Clause-4-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#BrushElement> .
+
+smil:Coverage-Clause-5-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> .
+
+smil:Coverage-Clause-5-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#TimeContainer> .
+
+smil:Coverage-Clause-5-4-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#Presentation> .
+
+smil:Coverage-Clause-5-4-5-active a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.5-active" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The active-duration algorithm walks a time graph and detects cycles. OWL 2 DL has no construct for that walk."@en .
+
+smil:Coverage-Clause-5-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The timing IDL is an interface listing. OWL 2 DL has no construct for that interface."@en .
+
+smil:Coverage-Clause-6-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#SwitchElement> .
+
+smil:Coverage-Clause-7-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#RegionElement> .
+
+smil:Coverage-Clause-8-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#SmilTextElement> .
+
+smil:Coverage-Clause-8-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Text motion is a rendering calculation over a text interval. OWL 2 DL has no construct for that calculation."@en .
+
+smil:Coverage-Clause-9-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#BaseUri> .
+
+smil:Coverage-Clause-9-4-xlink a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4-xlink" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.4 compares SMIL links with XLink. The SMIL hyperlink is a relator encoded at clause 9.7, and XLink is not imported."@en .
+
+smil:Coverage-Clause-9-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#Hyperlink> .
+
+smil:Coverage-Clause-10-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#MetaElement> .
+
+smil:Coverage-Clause-11-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> .
+
+smil:Coverage-Clause-11-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The transition taxonomy is a table of type and subtype names. OWL 2 DL has no construct for that table."@en .
+
+smil:Coverage-Clause-12-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> .
+
+smil:Coverage-Clause-12-4-function a cov:ClauseCoverage ;
+    cov:clauseNumber "12.4-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The animation effect is a continuous function of time and an underlying value. OWL 2 DL has no construct for that function."@en .
+
+smil:Coverage-Clause-12-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#AnimationElement> .
+
+smil:Coverage-Clause-13-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 13.3 names XPath, XForms, XSLT, and DISelect as influences. Those are citations, and this ontology declares no XPath class."@en .
+
+smil:Coverage-Clause-13-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> .
+
+smil:Coverage-Clause-13-5-eval a cov:ClauseCoverage ;
+    cov:clauseNumber "13.5-eval" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An expr value is evaluated while the document is shown, and a missing engine does not drop the element. OWL 2 DL has no construct for that evaluation."@en .
+
+smil:Coverage-Clause-13-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#UserState> .
+
+smil:Coverage-Clause-14-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> .
+
+smil:Coverage-Clause-15-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SMIL DOM is an interface listing. gufo-dom is wave 10 and is not imported. OWL 2 DL has no construct for that IDL."@en .
+
+smil:Coverage-Clause-16-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#DocumentConformance> .
+
+smil:Coverage-Clause-16-4-css a cov:ClauseCoverage ;
+    cov:clauseNumber "16.4-css" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "CSS styles follow Cascading Style Sheets, level 2, 12 May 1998. The cascade is not OWL 2 DL, and gufo-css-core models a later edition that is not on main."@en .
+
+smil:Coverage-Clause-17-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#LanguageProfile> .
+
+smil:Coverage-Clause-18-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#UnifiedMobileProfile> .
+
+smil:Coverage-Clause-19-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#DaisyProfile> .
+
+smil:Coverage-Clause-20-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "20.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#TinyProfile> .
+
+smil:Coverage-Clause-21-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "21.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#SmilTextProfile> .
+
+smil:Coverage-Clause-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A lists the modular DTDs. Parameter-entity expansion is an XML parser step, and OWL 2 DL has no construct for those declarations."@en .
+
+smil:Coverage-Clause-errata a cov:ClauseCoverage ;
+    cov:clauseNumber "errata" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/smil#smil30Errata> .
+

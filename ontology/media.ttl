@@ -1,0 +1,107 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Media objects. A locator is iri:IRI. RFC 3987, January 2005, is the same
+# construct. This module imports https://hiltonroscoe.com/ns/gufo/iri#.
+# It does not import https://hiltonroscoe.com/ns/gufo/uri#.
+# It does not declare a second IRI class.
+# The clipBegin and clipEnd grammars are recorded.
+
+<https://hiltonroscoe.com/ns/gufo/smil#media> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ,
+            <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    dc:title "gUFO-SMIL 3.0 media"@en ;
+    rdfs:comment "Media object elements and the IRI a locator uses."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:MediaObject a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimedElement, smil:SmilElement ;
+    rdfs:label "media object"@en ;
+    skos:definition "A timed element that references one media resource."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:hasMediaLocator a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain smil:MediaObject ;
+    rdfs:range iri:IRI ;
+    rdfs:label "has media locator"@en ;
+    rdfs:comment "The locator is an iri:IRI. This property does not declare a second IRI class."@en .
+
+smil:RefElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "ref element"@en ;
+    skos:definition "A media object whose element name is ref."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:AnimationMediaElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    owl:disjointWith smil:AnimationElement ;
+    rdfs:label "animation media element"@en ;
+    skos:definition "A media object whose element name is animation and whose resource is a media file."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. This is not an animation-module element."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:AudioElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "audio element"@en ;
+    skos:definition "A media object whose resource is audio."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:ImgElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "img element"@en ;
+    skos:definition "A media object whose resource is an image."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:TextElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "text element"@en ;
+    skos:definition "A media object whose resource is text."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:TextstreamElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "textstream element"@en ;
+    skos:definition "A media object whose resource is a text stream."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:VideoElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "video element"@en ;
+    skos:definition "A media object whose resource is video."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:BrushElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:MediaObject, smil:SmilElement ;
+    rdfs:label "brush element"@en ;
+    skos:definition "A media object that paints a region without an external resource."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "4.10" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members ( smil:RefElement smil:AnimationMediaElement smil:AudioElement smil:ImgElement
+            smil:TextElement smil:TextstreamElement smil:VideoElement smil:BrushElement ) ] .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:sampleLocator a iri:IRI ;
+    rdfs:label "sample media locator"@en .
+
+smil:sampleVideo a smil:VideoElement ;
+    smil:hasElementType smil:VideoElement ;
+    smil:hasMediaLocator smil:sampleLocator ;
+    rdfs:label "sample video"@en .

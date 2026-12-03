@@ -1,0 +1,65 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Basic layout. A region is an element. Its extent is a quality.
+# The region is not a time container.
+
+<https://hiltonroscoe.com/ns/gufo/smil#layout> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 layout"@en ;
+    rdfs:comment "Regions, root layout, and region extent."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:RegionElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    owl:disjointWith smil:TimeContainer ;
+    rdfs:label "region element"@en ;
+    skos:definition "An element that defines a rectangular region of the presentation."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A region is not a time container."@en ;
+    cov:clauseNumber "7.4" .
+
+smil:RootLayout a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    owl:disjointWith smil:RegionElement ;
+    rdfs:label "root-layout element"@en ;
+    skos:definition "An element that defines the root window of the presentation."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "7.4" .
+
+smil:RegionExtent a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "region extent"@en ;
+    skos:definition "The quality of a region that is its width and height."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The extent grammar is not axiomatized."@en ;
+    cov:clauseNumber "7.4" .
+
+smil:hasExtentValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain smil:RegionExtent ;
+    rdfs:range xsd:string ;
+    rdfs:label "extent value"@en .
+
+smil:RegionExtent rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasExtentValue ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:sampleRegion a smil:RegionElement ;
+    smil:hasElementType smil:RegionElement ;
+    rdfs:label "sample region"@en .
+
+smil:sampleExtent a smil:RegionExtent ;
+    gufo:inheresIn smil:sampleRegion ;
+    smil:hasExtentValue "100% 100%" ;
+    rdfs:label "sample extent"@en .

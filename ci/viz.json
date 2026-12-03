@@ -1,0 +1,15 @@
+{
+  "title": "Synchronized Multimedia Integration Language 3.0",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "structure": "structure.ttl",
+    "timing": "timing.ttl",
+    "media": "media.ttl",
+    "animation": "animation.ttl",
+    "layout": "layout.ttl",
+    "linking": "linking.ttl",
+    "modules": "modules.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

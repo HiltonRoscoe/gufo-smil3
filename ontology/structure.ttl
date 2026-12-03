@@ -1,0 +1,238 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Documents, elements, profiles, identity, base URI, and character rules.
+# XML 1.0, 16 August 2006, and XML 1.1, 16 August 2006, are citations.
+# See ontology/foundational.ttl. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xml# or https://hiltonroscoe.com/ns/gufo/xml11#.
+# smil:SmilDocument is not a subclass of either document class.
+# The XML 1.1 character-rule axiom is false of a document that also conforms
+# as XML 1.0. The sample document uses the XML 1.0 character rules.
+# A document type declaration is optional. Section 2.7 is informative, and the
+# profile requirements are in the specification.
+# xml:id is xmlid:XmlIdAttribute. This module imports
+# https://hiltonroscoe.com/ns/gufo/xmlid#processing and does not declare a
+# second xml:id class. The deprecated SMIL id attribute is a different mode.
+
+<https://hiltonroscoe.com/ns/gufo/smil#structure> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ,
+            <https://hiltonroscoe.com/ns/gufo/xmlid#processing> ;
+    dc:title "gUFO-SMIL 3.0 structure"@en ;
+    rdfs:comment "Documents, elements, profiles, identity, the base URI, and the character-rule choice."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:SmilDocument a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "SMIL document"@en ;
+    skos:definition "A functional complex whose parts are SMIL elements and whose profile states which modules it uses."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Not a subclass of an XML document class."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:SmilElement a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "SMIL element"@en ;
+    skos:definition "A functional complex that is an element of a SMIL document and bears one element type."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "3.3" .
+
+smil:ElementType a owl:Class, gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes smil:SmilElement ;
+    rdfs:label "element type"@en ;
+    skos:definition "A higher-order type whose instances are the element types, each a subclass of the SMIL element."@en ;
+    rdfs:comment "Powertype. Stereotype: gufo:Type. It categorizes smil:SmilElement."@en ;
+    cov:clauseNumber "3.3" .
+
+smil:hasElementType a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain smil:SmilElement ;
+    rdfs:range smil:ElementType ;
+    rdfs:label "has element type"@en .
+
+smil:SmilRoot a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "smil element"@en ;
+    skos:definition "The top-level smil element of a language-profile document."@en ;
+    rdfs:comment "Particular: object, through smil:SmilElement. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "3.3" .
+
+smil:HeadElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "head element"@en ;
+    skos:definition "The head element that carries document-level metadata, layout, and transitions."@en ;
+    rdfs:comment "Particular: object, through smil:SmilElement. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "3.3" .
+
+smil:BodyElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "body element"@en ;
+    skos:definition "The body element that carries the timed content of a language-profile document."@en ;
+    rdfs:comment "Particular: object, through smil:SmilElement. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "3.3" .
+
+smil:hasRoot a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain smil:SmilDocument ;
+    rdfs:range smil:SmilElement ;
+    rdfs:label "has root"@en .
+
+smil:hasCharacterRules a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain smil:SmilDocument ;
+    rdfs:range smil:CharacterRules ;
+    rdfs:label "has character rules"@en ;
+    rdfs:comment "A document uses one set of character rules. The XML 1.0 rules and the XML 1.1 rules are different individuals."@en .
+
+smil:CharacterRules a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith gufo:Object ;
+    rdfs:label "character rules"@en ;
+    skos:definition "The character and line-ending rules a SMIL document obeys."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The XML 1.1 rules treat NEL as a character and as a line ending. The XML 1.0 rules do not. A SMIL document may use either, because the scalability note says SMIL 3.0 conforms to both."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:xml10CharacterRules a smil:CharacterRules ;
+    rdfs:label "XML 1.0 character rules"@en .
+
+smil:xml11CharacterRules a smil:CharacterRules ;
+    rdfs:label "XML 1.1 character rules"@en .
+
+smil:xml10CharacterRules owl:differentFrom smil:xml11CharacterRules .
+
+smil:SmilDocument rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasCharacterRules ;
+        owl:someValuesFrom smil:CharacterRules
+    ] .
+
+smil:Profile a owl:Class, gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes smil:SmilDocument ;
+    rdfs:label "SMIL profile"@en ;
+    skos:definition "A higher-order type whose instances are the profiles, each a subclass of the SMIL document."@en ;
+    rdfs:comment "Powertype. Stereotype: gufo:Type. It categorizes smil:SmilDocument."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:LanguageProfile a owl:Class, gufo:SubKind, smil:Profile ;
+    rdfs:subClassOf smil:SmilDocument ;
+    rdfs:label "SMIL 3.0 Language profile"@en ;
+    skos:definition "The host-language profile whose root is a smil element."@en ;
+    rdfs:comment "Particular: object, through smil:SmilDocument. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "17.4" .
+
+smil:UnifiedMobileProfile a owl:Class, gufo:SubKind, smil:Profile ;
+    rdfs:subClassOf smil:SmilDocument ;
+    rdfs:label "SMIL 3.0 Unified Mobile profile"@en ;
+    skos:definition "The mobile host-language profile."@en ;
+    rdfs:comment "Particular: object, through smil:SmilDocument. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "18.4" .
+
+smil:DaisyProfile a owl:Class, gufo:SubKind, smil:Profile ;
+    rdfs:subClassOf smil:SmilDocument ;
+    rdfs:label "SMIL 3.0 DAISY profile"@en ;
+    skos:definition "The DAISY host-language profile."@en ;
+    rdfs:comment "Particular: object, through smil:SmilDocument. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "19.4" .
+
+smil:TinyProfile a owl:Class, gufo:SubKind, smil:Profile ;
+    rdfs:subClassOf smil:SmilDocument ;
+    rdfs:label "SMIL 3.0 Tiny profile"@en ;
+    skos:definition "The Tiny host-language profile."@en ;
+    rdfs:comment "Particular: object, through smil:SmilDocument. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "20.4" .
+
+smil:SmilTextProfile a owl:Class, gufo:SubKind, smil:Profile ;
+    rdfs:subClassOf smil:SmilDocument ;
+    rdfs:label "SMIL 3.0 smilText profile"@en ;
+    skos:definition "The profile whose root is a smilText element. It is not a host-language profile."@en ;
+    rdfs:comment "Particular: object, through smil:SmilDocument. Stereotype: gufo:SubKind. Section 21.4 says this profile is not a SMIL host-language conformant profile."@en ;
+    cov:clauseNumber "21.4" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members ( smil:LanguageProfile smil:UnifiedMobileProfile smil:DaisyProfile smil:TinyProfile smil:SmilTextProfile ) ] .
+
+smil:LanguageProfile rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasRoot ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass smil:SmilRoot
+    ] .
+
+smil:SmilTextProfile rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasRoot ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass smil:SmilTextElement
+    ] .
+
+smil:DocumentConformance a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "document conformance"@en ;
+    skos:definition "A situation in which a SMIL document meets the conformance rules of one profile."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:HostLanguageConformance a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf smil:DocumentConformance ;
+    rdfs:label "host-language conformance"@en ;
+    skos:definition "A situation in which a document conforms to a host-language profile."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The smilText profile is not in this situation."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:IntegrationSetConformance a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf smil:DocumentConformance ;
+    rdfs:label "integration-set conformance"@en ;
+    skos:definition "A situation in which a host language integrates a set of SMIL modules and meets those rules."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    cov:clauseNumber "16.4" .
+
+smil:BaseUri a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "base URI"@en ;
+    skos:definition "The quality of a SMIL element that is the URI used to resolve its relative references."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. XML Base, 27 June 2001, is a citation. This class is not a subclass of the base-URI quality in the Second Edition ontology."@en ;
+    cov:clauseNumber "9.4" .
+
+smil:hasBaseUriValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain smil:BaseUri ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "base URI value"@en .
+
+smil:BaseUri rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasBaseUriValue ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+smil:DeprecatedIdAttribute a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    owl:disjointWith xmlid:XmlIdAttribute ;
+    rdfs:label "deprecated id attribute"@en ;
+    skos:definition "The SMIL id attribute, which the identity module deprecates in favor of xml:id."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. This is not xmlid:XmlIdAttribute."@en ;
+    cov:clauseNumber "3.5" .
+
+smil:sampleDocument a smil:LanguageProfile ;
+    smil:hasRoot smil:sampleSmil ;
+    smil:hasCharacterRules smil:xml10CharacterRules ;
+    rdfs:label "sample language-profile document"@en .
+
+smil:sampleSmil a smil:SmilRoot ;
+    smil:hasElementType smil:SmilRoot ;
+    rdfs:label "sample smil element"@en .
+
+smil:sampleXmlId a xmlid:XmlIdAttribute ;
+    gufo:inheresIn smil:sampleSmil ;
+    rdfs:label "sample xml:id"@en .
+
+smil:sampleBase a smil:BaseUri ;
+    gufo:inheresIn smil:sampleSmil ;
+    smil:hasBaseUriValue "https://example.invalid/presentation.smil"^^xsd:anyURI ;
+    rdfs:label "sample base URI"@en .
