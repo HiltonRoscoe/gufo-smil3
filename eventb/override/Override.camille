@@ -1,0 +1,24 @@
+machine Override /* When two animations of one attribute overlap, the higher-priority animation overrides the lower one. */
+
+sees OverrideCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ lower
+  end
+
+  event overrideLower /* When two animations of one attribute overlap, the higher-priority animation overrides the lower one. */
+  where
+  @grd_phase phase=lower
+  then
+  @act_phase phase ≔ higher
+  end
+
+end

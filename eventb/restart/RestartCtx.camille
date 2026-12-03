@@ -1,0 +1,17 @@
+context RestartCtx /* applied or clearedEffects. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  applied
+  clearedEffects
+  viaAlways
+  viaBeforeMin
+
+axioms
+  @phases partition(Phase,{applied},{clearedEffects}) /* The two phase constants. */
+  @causes partition(Cause,{viaAlways},{viaBeforeMin}) /* The enabling conditions. */
+
+end

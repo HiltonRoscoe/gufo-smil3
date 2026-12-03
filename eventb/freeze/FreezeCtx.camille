@@ -1,0 +1,18 @@
+context FreezeCtx /* active or frozen. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  active
+  frozen
+  viaFreeze
+  viaHold
+  viaTransition
+
+axioms
+  @phases partition(Phase,{active},{frozen}) /* The two phase constants. */
+  @causes partition(Cause,{viaFreeze},{viaHold},{viaTransition}) /* The enabling conditions. */
+
+end

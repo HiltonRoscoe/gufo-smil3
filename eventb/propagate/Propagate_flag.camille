@@ -1,0 +1,32 @@
+machine Propagate_flag /* The same step, with a flag for the after-state. */
+
+refines Propagate
+
+sees PropagateCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  propagatedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag propagatedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=propagated⇔propagatedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ past
+  @init_flag propagatedNote ≔ FALSE
+  end
+
+  event propagatePast /* A begin or end that resolves to a time in the past is propagated to synchronization dependents. */
+  refines propagatePast
+  where
+  @grd_phase phase=past
+  then
+  @act_phase phase ≔ propagated
+  @act_flag propagatedNote ≔ TRUE
+  end
+
+end

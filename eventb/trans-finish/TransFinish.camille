@@ -1,0 +1,24 @@
+machine TransFinish /* At progress 1 the transition filter output is entirely the destination media. */
+
+sees TransFinishCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ background
+  end
+
+  event finishTransition /* At progress 1 the transition filter output is entirely the destination media. */
+  where
+  @grd_phase phase=background
+  then
+  @act_phase phase ≔ destination
+  end
+
+end

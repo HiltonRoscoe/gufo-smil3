@@ -1,0 +1,24 @@
+machine SourcePause /* sourcePlaystate pause pauses the presentation that contains the link when the link is traversed. */
+
+sees SourcePauseCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event pauseSource /* sourcePlaystate pause pauses the presentation that contains the link when the link is traversed. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ sourcePaused
+  end
+
+end

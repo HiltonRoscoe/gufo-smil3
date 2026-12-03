@@ -1,0 +1,24 @@
+machine AutoReverse /* autoReverse plays the simple duration forward and then backward, and it does not start the backward leg until that duration is resolved and has completed. */
+
+sees AutoReverseCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ forward
+  end
+
+  event playReturn /* autoReverse plays the simple duration forward and then backward, and it does not start the backward leg until that duration is resolved and has completed. */
+  where
+  @grd_phase phase=forward
+  then
+  @act_phase phase ≔ returnLeg
+  end
+
+end

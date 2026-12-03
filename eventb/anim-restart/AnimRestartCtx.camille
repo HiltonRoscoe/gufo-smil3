@@ -1,0 +1,13 @@
+context AnimRestartCtx /* retained or discardedPrior. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  retained
+  discardedPrior
+
+axioms
+  @phases partition(Phase,{retained},{discardedPrior}) /* The two phase constants. */
+
+end

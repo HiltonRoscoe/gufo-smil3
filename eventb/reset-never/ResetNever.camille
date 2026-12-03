@@ -1,0 +1,24 @@
+machine ResetNever /* restart never blocks another begin for the rest of the parent simple duration. A parent repeat or restart clears that block, and the element may begin again. */
+
+sees ResetNeverCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ blocked
+  end
+
+  event resetNever /* restart never blocks another begin for the rest of the parent simple duration. A parent repeat or restart clears that block, and the element may begin again. */
+  where
+  @grd_phase phase=blocked
+  then
+  @act_phase phase ≔ reopened
+  end
+
+end

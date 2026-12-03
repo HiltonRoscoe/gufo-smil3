@@ -1,0 +1,24 @@
+machine Begin /* An element becomes active when its active duration begins. */
+
+sees BeginCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ inactive
+  end
+
+  event beginActive /* An element becomes active when its active duration begins. */
+  where
+  @grd_phase phase=inactive
+  then
+  @act_phase phase ≔ active
+  end
+
+end

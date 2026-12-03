@@ -1,0 +1,32 @@
+machine Drop_flag /* The same step, with a flag for the after-state. */
+
+refines Drop
+
+sees DropCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  dropped /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag dropped∈BOOL /* The flag is Boolean. */
+  @glue phase=underlying⇔dropped=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ effect
+  @init_flag dropped ≔ FALSE
+  end
+
+  event dropEffect /* By default, when an animation ends, its effect is no longer applied and the presentation returns to the underlying value. */
+  refines dropEffect
+  where
+  @grd_phase phase=effect
+  then
+  @act_phase phase ≔ underlying
+  @act_flag dropped ≔ TRUE
+  end
+
+end

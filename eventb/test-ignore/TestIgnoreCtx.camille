@@ -1,0 +1,13 @@
+context TestIgnoreCtx /* pending or skipped. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  skipped
+
+axioms
+  @phases partition(Phase,{pending},{skipped}) /* The two phase constants. */
+
+end

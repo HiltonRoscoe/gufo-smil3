@@ -1,0 +1,24 @@
+machine TransStart /* At progress 0 the transition filter output is entirely the background. */
+
+sees TransStartCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event startTransition /* At progress 0 the transition filter output is entirely the background. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase ≔ background
+  end
+
+end

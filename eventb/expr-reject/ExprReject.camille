@@ -1,0 +1,24 @@
+machine ExprReject /* A false expr result ignores the element and its descendants. */
+
+sees ExprRejectCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event rejectExpr /* A false expr result ignores the element and its descendants. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end

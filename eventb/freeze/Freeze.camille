@@ -1,0 +1,24 @@
+machine Freeze /* fill freeze extends the element by freezing its state at the last instance of the simple duration. */
+
+sees FreezeCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ active
+  end
+
+  event freezeFill /* fill freeze extends the element by freezing its state at the last instance of the simple duration. */
+  where
+  @grd_phase phase=active
+  then
+  @act_phase phase ≔ frozen
+  end
+
+end

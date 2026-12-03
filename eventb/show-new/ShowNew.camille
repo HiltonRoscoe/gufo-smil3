@@ -1,0 +1,24 @@
+machine ShowNew /* show new starts the destination in a new context and does not affect the source. Audio in both may play together. */
+
+sees ShowNewCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event openContext /* show new starts the destination in a new context and does not affect the source. Audio in both may play together. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ newContext
+  end
+
+end

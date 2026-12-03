@@ -1,0 +1,24 @@
+machine Apply /* While the animation runs, the presentation value is the animation effect rather than the underlying value alone. */
+
+sees ApplyCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ underlying
+  end
+
+  event applyEffect /* While the animation runs, the presentation value is the animation effect rather than the underlying value alone. */
+  where
+  @grd_phase phase=underlying
+  then
+  @act_phase phase ≔ effect
+  end
+
+end

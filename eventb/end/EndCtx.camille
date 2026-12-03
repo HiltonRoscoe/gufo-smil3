@@ -1,0 +1,18 @@
+context EndCtx /* active or inactive. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  active
+  inactive
+  viaEnd
+  viaRemove
+  viaRestart
+
+axioms
+  @phases partition(Phase,{active},{inactive}) /* The two phase constants. */
+  @causes partition(Cause,{viaEnd},{viaRemove},{viaRestart}) /* The enabling conditions. */
+
+end

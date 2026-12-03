@@ -1,0 +1,24 @@
+machine Scroll /* textMode scroll moves the text smoothly against the secondary writing direction. The motion state has no gUFO class. */
+
+sees ScrollCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ rest
+  end
+
+  event scrollText /* textMode scroll moves the text smoothly against the secondary writing direction. The motion state has no gUFO class. */
+  where
+  @grd_phase phase=rest
+  then
+  @act_phase phase ≔ scrolling
+  end
+
+end

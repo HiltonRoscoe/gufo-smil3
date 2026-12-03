@@ -1,0 +1,13 @@
+context ShowReplaceCtx /* pending or replaced. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  replaced
+
+axioms
+  @phases partition(Phase,{pending},{replaced}) /* The two phase constants. */
+
+end

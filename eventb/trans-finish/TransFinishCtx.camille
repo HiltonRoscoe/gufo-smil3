@@ -1,0 +1,13 @@
+context TransFinishCtx /* background or destination. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  background
+  destination
+
+axioms
+  @phases partition(Phase,{background},{destination}) /* The two phase constants. */
+
+end

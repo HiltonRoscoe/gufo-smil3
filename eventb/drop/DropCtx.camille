@@ -1,0 +1,13 @@
+context DropCtx /* effect or underlying. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  effect
+  underlying
+
+axioms
+  @phases partition(Phase,{effect},{underlying}) /* The two phase constants. */
+
+end

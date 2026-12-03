@@ -1,0 +1,24 @@
+machine Switch /* A switch chooses the first child that fulfills its conditions. */
+
+sees SwitchCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ open
+  end
+
+  event selectFirst /* A switch chooses the first child that fulfills its conditions. */
+  where
+  @grd_phase phase=open
+  then
+  @act_phase phase ≔ chosen
+  end
+
+end

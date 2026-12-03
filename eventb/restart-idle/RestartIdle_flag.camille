@@ -1,0 +1,32 @@
+machine RestartIdle_flag /* The same step, with a flag for the after-state. */
+
+refines RestartIdle
+
+sees RestartIdleCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  idleRestart /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag idleRestart∈BOOL /* The flag is Boolean. */
+  @glue phase=restarted⇔idleRestart=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ inactive
+  @init_flag idleRestart ≔ FALSE
+  end
+
+  event restartWhenIdle /* restart whenNotActive may restart the element only while it is inactive. An attempt during the active duration is ignored and does not enable this step. */
+  refines restartWhenIdle
+  where
+  @grd_phase phase=inactive
+  then
+  @act_phase phase ≔ restarted
+  @act_flag idleRestart ≔ TRUE
+  end
+
+end

@@ -1,0 +1,17 @@
+context ExprAdmitCtx /* pending or admitted. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  pending
+  admitted
+  viaTrue
+  viaError
+
+axioms
+  @phases partition(Phase,{pending},{admitted}) /* The two phase constants. */
+  @causes partition(Cause,{viaTrue},{viaError}) /* The enabling conditions. */
+
+end

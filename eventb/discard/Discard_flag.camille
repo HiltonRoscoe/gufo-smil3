@@ -1,0 +1,46 @@
+machine Discard_flag /* The same step, with a flag for the after-state. */
+
+refines Discard
+
+sees DiscardCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  discardedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag discardedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=discardedAttempt⇔discardedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ attempting
+  @init_cause cause ≔ viaLower
+  @init_flag discardedNote ≔ FALSE
+  end
+
+  event discardLower /* lower never prevents the new element from beginning. */
+  refines discardLower
+  where
+  @grd_phase phase=attempting
+  @grd_cause cause=viaLower
+  then
+  @act_phase phase ≔ discardedAttempt
+  @act_flag discardedNote ≔ TRUE
+  end
+
+  event discardPeer /* peers never ignores the new begin and does not queue it. */
+  refines discardLower
+  where
+  @grd_phase phase=attempting
+  @grd_cause cause=viaPeer
+  then
+  @act_phase phase ≔ discardedAttempt
+  @act_flag discardedNote ≔ TRUE
+  end
+
+end

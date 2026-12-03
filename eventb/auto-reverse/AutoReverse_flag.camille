@@ -1,0 +1,32 @@
+machine AutoReverse_flag /* The same step, with a flag for the after-state. */
+
+refines AutoReverse
+
+sees AutoReverseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  reversed /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag reversed∈BOOL /* The flag is Boolean. */
+  @glue phase=returnLeg⇔reversed=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ forward
+  @init_flag reversed ≔ FALSE
+  end
+
+  event playReturn /* autoReverse plays the simple duration forward and then backward, and it does not start the backward leg until that duration is resolved and has completed. */
+  refines playReturn
+  where
+  @grd_phase phase=forward
+  then
+  @act_phase phase ≔ returnLeg
+  @act_flag reversed ≔ TRUE
+  end
+
+end

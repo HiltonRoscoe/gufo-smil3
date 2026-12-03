@@ -1,0 +1,32 @@
+machine ReleaseHold_flag /* The same step, with a flag for the after-state. */
+
+refines ReleaseHold
+
+sees ReleaseHoldCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  releasedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag releasedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=released⇔releasedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ frozen
+  @init_flag releasedNote ≔ FALSE
+  end
+
+  event releaseHold /* A held element extends only to the end of the parent simple duration, and is then no longer held. */
+  refines releaseHold
+  where
+  @grd_phase phase=frozen
+  then
+  @act_phase phase ≔ released
+  @act_flag releasedNote ≔ TRUE
+  end
+
+end

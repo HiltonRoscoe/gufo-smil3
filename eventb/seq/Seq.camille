@@ -1,0 +1,24 @@
+machine Seq /* The implicit syncbase of a seq child is the active end of the previous child, and only one child is active. */
+
+sees SeqCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ earlier
+  end
+
+  event advanceSeq /* The implicit syncbase of a seq child is the active end of the previous child, and only one child is active. */
+  where
+  @grd_phase phase=earlier
+  then
+  @act_phase phase ≔ later
+  end
+
+end

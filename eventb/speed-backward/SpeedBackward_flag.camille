@@ -1,0 +1,32 @@
+machine SpeedBackward_flag /* The same step, with a flag for the after-state. */
+
+refines SpeedBackward
+
+sees SpeedBackwardCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  spedBackward /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag spedBackward∈BOOL /* The flag is Boolean. */
+  @glue phase=backward⇔spedBackward=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ nominal
+  @init_flag spedBackward ≔ FALSE
+  end
+
+  event applyBackward /* A negative speed plays the element backwards when the simple and active durations are resolved and are not indefinite. A speed of 0 does not enable this step. */
+  refines applyBackward
+  where
+  @grd_phase phase=nominal
+  then
+  @act_phase phase ≔ backward
+  @act_flag spedBackward ≔ TRUE
+  end
+
+end

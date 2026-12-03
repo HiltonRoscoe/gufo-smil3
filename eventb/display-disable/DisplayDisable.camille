@@ -1,0 +1,24 @@
+machine DisplayDisable /* pauseDisplay disable keeps the paused visual media displayed and disabled, and it does not respond to mouse events. */
+
+sees DisplayDisableCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  end
+
+  event displayDisable /* pauseDisplay disable keeps the paused visual media displayed and disabled, and it does not respond to mouse events. */
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ disabled
+  end
+
+end

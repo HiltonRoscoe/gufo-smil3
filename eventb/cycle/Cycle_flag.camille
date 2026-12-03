@@ -1,0 +1,32 @@
+machine Cycle_flag /* The same step, with a flag for the after-state. */
+
+refines Cycle
+
+sees CycleCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  ignoredNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag ignoredNote∈BOOL /* The flag is Boolean. */
+  @glue phase=ignored⇔ignoredNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag ignoredNote ≔ FALSE
+  end
+
+  event ignoreCycle /* When a second visit detects a cycle, that change notice is ignored and the propagation stops. The time graph is machine state. */
+  refines ignoreCycle
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ ignored
+  @act_flag ignoredNote ≔ TRUE
+  end
+
+end

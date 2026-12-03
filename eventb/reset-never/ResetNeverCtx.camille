@@ -1,0 +1,13 @@
+context ResetNeverCtx /* blocked or reopened. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  blocked
+  reopened
+
+axioms
+  @phases partition(Phase,{blocked},{reopened}) /* The two phase constants. */
+
+end

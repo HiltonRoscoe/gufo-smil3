@@ -1,0 +1,32 @@
+machine DisplayHide_flag /* The same step, with a flag for the after-state. */
+
+refines DisplayHide
+
+sees DisplayHideCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  hiddenNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag hiddenNote∈BOOL /* The flag is Boolean. */
+  @glue phase=hidden⇔hiddenNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  @init_flag hiddenNote ≔ FALSE
+  end
+
+  event displayHide /* pauseDisplay hide removes the effect of the element, including its rendering, while it is paused. */
+  refines displayHide
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ hidden
+  @act_flag hiddenNote ≔ TRUE
+  end
+
+end

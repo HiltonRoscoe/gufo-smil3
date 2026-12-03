@@ -1,0 +1,17 @@
+context ResumeCtx /* paused or resumed. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  paused
+  resumed
+  viaHigher
+  viaPeer
+
+axioms
+  @phases partition(Phase,{paused},{resumed}) /* The two phase constants. */
+  @causes partition(Cause,{viaHigher},{viaPeer}) /* The enabling conditions. */
+
+end

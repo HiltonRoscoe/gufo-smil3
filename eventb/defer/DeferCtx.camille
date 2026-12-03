@@ -1,0 +1,17 @@
+context DeferCtx /* attempting or deferred. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  attempting
+  deferred
+  viaLower
+  viaPeer
+
+axioms
+  @phases partition(Phase,{attempting},{deferred}) /* The two phase constants. */
+  @causes partition(Cause,{viaLower},{viaPeer}) /* The enabling conditions. */
+
+end

@@ -1,0 +1,13 @@
+context SpeedForwardCtx /* nominal or forward. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  nominal
+  forward
+
+axioms
+  @phases partition(Phase,{nominal},{forward}) /* The two phase constants. */
+
+end

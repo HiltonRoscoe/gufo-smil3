@@ -1,0 +1,46 @@
+machine Pause_flag /* The same step, with a flag for the after-state. */
+
+refines Pause
+
+sees PauseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  pausedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag pausedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=paused⇔pausedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ playing
+  @init_cause cause ≔ viaHigher
+  @init_flag pausedNote ≔ FALSE
+  end
+
+  event pauseHigher /* higher pause pauses the active child until the interrupter completes. That is the default for higher. */
+  refines pauseHigher
+  where
+  @grd_phase phase=playing
+  @grd_cause cause=viaHigher
+  then
+  @act_phase phase ≔ paused
+  @act_flag pausedNote ≔ TRUE
+  end
+
+  event pausePeer /* peers pause pauses the active child and adds it to the pause queue. */
+  refines pauseHigher
+  where
+  @grd_phase phase=playing
+  @grd_cause cause=viaPeer
+  then
+  @act_phase phase ≔ paused
+  @act_flag pausedNote ≔ TRUE
+  end
+
+end

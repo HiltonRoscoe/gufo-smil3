@@ -1,0 +1,56 @@
+machine Freeze_flag /* The same step, with a flag for the after-state. */
+
+refines Freeze
+
+sees FreezeCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  frozenNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag frozenNote∈BOOL /* The flag is Boolean. */
+  @glue phase=frozen⇔frozenNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ active
+  @init_cause cause ≔ viaFreeze
+  @init_flag frozenNote ≔ FALSE
+  end
+
+  event freezeFill /* The parent time container determines how long the frozen element remains. */
+  refines freezeFill
+  where
+  @grd_phase phase=active
+  @grd_cause cause=viaFreeze
+  then
+  @act_phase phase ≔ frozen
+  @act_flag frozenNote ≔ TRUE
+  end
+
+  event freezeHold /* fill hold freezes the element through the end of the parent simple duration, whichever time container type the parent is. */
+  refines freezeFill
+  where
+  @grd_phase phase=active
+  @grd_cause cause=viaHold
+  then
+  @act_phase phase ≔ frozen
+  @act_flag frozenNote ≔ TRUE
+  end
+
+  event freezeTransition /* fill transition freezes like fill freeze until the transition ends. */
+  refines freezeFill
+  where
+  @grd_phase phase=active
+  @grd_cause cause=viaTransition
+  then
+  @act_phase phase ≔ frozen
+  @act_flag frozenNote ≔ TRUE
+  end
+
+end

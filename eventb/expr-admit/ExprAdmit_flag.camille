@@ -1,0 +1,46 @@
+machine ExprAdmit_flag /* The same step, with a flag for the after-state. */
+
+refines ExprAdmit
+
+sees ExprAdmitCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  admittedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag admittedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=admitted⇔admittedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_cause cause ≔ viaTrue
+  @init_flag admittedNote ≔ FALSE
+  end
+
+  event admitExpr /* A true result treats the element normally. */
+  refines admitExpr
+  where
+  @grd_phase phase=pending
+  @grd_cause cause=viaTrue
+  then
+  @act_phase phase ≔ admitted
+  @act_flag admittedNote ≔ TRUE
+  end
+
+  event admitOnError /* A syntax error, a type error, or an unavailable expression engine treats the element normally. */
+  refines admitExpr
+  where
+  @grd_phase phase=pending
+  @grd_cause cause=viaError
+  then
+  @act_phase phase ≔ admitted
+  @act_flag admittedNote ≔ TRUE
+  end
+
+end

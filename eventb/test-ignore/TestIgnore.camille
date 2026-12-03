@@ -1,0 +1,24 @@
+machine TestIgnore /* When a system test attribute evaluates to false, the element that carries it is ignored. The test flag is machine state. */
+
+sees TestIgnoreCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event ignoreTest /* When a system test attribute evaluates to false, the element that carries it is ignored. The test flag is machine state. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ skipped
+  end
+
+end

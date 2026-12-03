@@ -1,0 +1,46 @@
+machine Restart_flag /* The same step, with a flag for the after-state. */
+
+refines Restart
+
+sees RestartCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  restartedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag restartedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=clearedEffects⇔restartedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ applied
+  @init_cause cause ≔ viaAlways
+  @init_flag restartedNote ≔ FALSE
+  end
+
+  event restartAlways /* The element may be restarted at any time, including while it is active. */
+  refines restartAlways
+  where
+  @grd_phase phase=applied
+  @grd_cause cause=viaAlways
+  then
+  @act_phase phase ≔ clearedEffects
+  @act_flag restartedNote ≔ TRUE
+  end
+
+  event restartBeforeMin /* min does not prevent a restart before the minimum active duration is reached. */
+  refines restartAlways
+  where
+  @grd_phase phase=applied
+  @grd_cause cause=viaBeforeMin
+  then
+  @act_phase phase ≔ clearedEffects
+  @act_flag restartedNote ≔ TRUE
+  end
+
+end

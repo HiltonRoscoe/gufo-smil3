@@ -1,0 +1,24 @@
+machine DisplayHide /* pauseDisplay hide removes the effect of the element, including its rendering, while it is paused. */
+
+sees DisplayHideCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  end
+
+  event displayHide /* pauseDisplay hide removes the effect of the element, including its rendering, while it is paused. */
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ hidden
+  end
+
+end

@@ -1,0 +1,13 @@
+context RestartIdleCtx /* inactive or restarted. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  inactive
+  restarted
+
+axioms
+  @phases partition(Phase,{inactive},{restarted}) /* The two phase constants. */
+
+end

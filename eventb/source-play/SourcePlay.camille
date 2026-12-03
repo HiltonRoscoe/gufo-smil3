@@ -1,0 +1,24 @@
+machine SourcePlay /* sourcePlaystate play keeps the presentation that contains the link playing when the link is traversed. */
+
+sees SourcePlayCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event keepSource /* sourcePlaystate play keeps the presentation that contains the link playing when the link is traversed. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ sourcePlaying
+  end
+
+end

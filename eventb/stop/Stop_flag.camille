@@ -1,0 +1,56 @@
+machine Stop_flag /* The same step, with a flag for the after-state. */
+
+refines Stop
+
+sees StopCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  stoppedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag stoppedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=stopped⇔stoppedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ playing
+  @init_cause cause ≔ viaExcl
+  @init_flag stoppedNote ≔ FALSE
+  end
+
+  event stopExcl /* An excl child that begins while another is playing stops the one that was playing. */
+  refines stopExcl
+  where
+  @grd_phase phase=playing
+  @grd_cause cause=viaExcl
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedNote ≔ TRUE
+  end
+
+  event stopHigher /* A higher-priority child that begins stops the active child of this priority class. */
+  refines stopExcl
+  where
+  @grd_phase phase=playing
+  @grd_cause cause=viaHigher
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedNote ≔ TRUE
+  end
+
+  event stopPeer /* A peer that begins stops the other active child. That is the default peer behavior. */
+  refines stopExcl
+  where
+  @grd_phase phase=playing
+  @grd_cause cause=viaPeer
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedNote ≔ TRUE
+  end
+
+end

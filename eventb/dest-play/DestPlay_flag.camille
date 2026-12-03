@@ -1,0 +1,32 @@
+machine DestPlay_flag /* The same step, with a flag for the after-state. */
+
+refines DestPlay
+
+sees DestPlayCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  destPlayingNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag destPlayingNote∈BOOL /* The flag is Boolean. */
+  @glue phase=destinationPlaying⇔destPlayingNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag destPlayingNote ≔ FALSE
+  end
+
+  event playDestination /* destinationPlaystate play plays the destination when the link is traversed. That is the default. */
+  refines playDestination
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ destinationPlaying
+  @act_flag destPlayingNote ≔ TRUE
+  end
+
+end

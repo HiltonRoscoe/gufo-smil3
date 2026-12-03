@@ -1,0 +1,13 @@
+context DisplayHideCtx /* paused or hidden. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  paused
+  hidden
+
+axioms
+  @phases partition(Phase,{paused},{hidden}) /* The two phase constants. */
+
+end

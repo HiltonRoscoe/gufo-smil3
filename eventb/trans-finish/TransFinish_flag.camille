@@ -1,0 +1,32 @@
+machine TransFinish_flag /* The same step, with a flag for the after-state. */
+
+refines TransFinish
+
+sees TransFinishCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  finishedFilter /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag finishedFilter∈BOOL /* The flag is Boolean. */
+  @glue phase=destination⇔finishedFilter=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ background
+  @init_flag finishedFilter ≔ FALSE
+  end
+
+  event finishTransition /* At progress 1 the transition filter output is entirely the destination media. */
+  refines finishTransition
+  where
+  @grd_phase phase=background
+  then
+  @act_phase phase ≔ destination
+  @act_flag finishedFilter ≔ TRUE
+  end
+
+end

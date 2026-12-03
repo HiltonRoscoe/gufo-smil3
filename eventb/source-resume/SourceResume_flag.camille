@@ -1,0 +1,32 @@
+machine SourceResume_flag /* The same step, with a flag for the after-state. */
+
+refines SourceResume
+
+sees SourceResumeCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  sourceResumedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag sourceResumedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=sourceResumed⇔sourceResumedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ sourcePaused
+  @init_flag sourceResumedNote ≔ FALSE
+  end
+
+  event resumeSource /* After sourcePlaystate pause, the originating presentation resumes when the destination resource completes. */
+  refines resumeSource
+  where
+  @grd_phase phase=sourcePaused
+  then
+  @act_phase phase ≔ sourceResumed
+  @act_flag sourceResumedNote ≔ TRUE
+  end
+
+end

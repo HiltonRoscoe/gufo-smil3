@@ -1,0 +1,13 @@
+context ExprRejectCtx /* pending or rejected. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  rejected
+
+axioms
+  @phases partition(Phase,{pending},{rejected}) /* The two phase constants. */
+
+end

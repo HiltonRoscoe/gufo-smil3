@@ -1,0 +1,13 @@
+context DisplayDisableCtx /* paused or disabled. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  paused
+  disabled
+
+axioms
+  @phases partition(Phase,{paused},{disabled}) /* The two phase constants. */
+
+end

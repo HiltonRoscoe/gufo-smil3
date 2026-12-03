@@ -1,0 +1,32 @@
+machine Hold_flag /* The same step, with a flag for the after-state. */
+
+refines Hold
+
+sees HoldCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  heldNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag heldNote∈BOOL /* The flag is Boolean. */
+  @glue phase=held⇔heldNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ effect
+  @init_flag heldNote ≔ FALSE
+  end
+
+  event holdEffect /* When fill is freeze, the animation remains frozen on its last value after the active duration. */
+  refines holdEffect
+  where
+  @grd_phase phase=effect
+  then
+  @act_phase phase ≔ held
+  @act_flag heldNote ≔ TRUE
+  end
+
+end

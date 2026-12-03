@@ -1,0 +1,13 @@
+context CycleCtx /* pending or ignored. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  ignored
+
+axioms
+  @phases partition(Phase,{pending},{ignored}) /* The two phase constants. */
+
+end

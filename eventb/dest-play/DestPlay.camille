@@ -1,0 +1,24 @@
+machine DestPlay /* destinationPlaystate play plays the destination when the link is traversed. That is the default. */
+
+sees DestPlayCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event playDestination /* destinationPlaystate play plays the destination when the link is traversed. That is the default. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ destinationPlaying
+  end
+
+end

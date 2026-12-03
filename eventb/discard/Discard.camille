@@ -1,0 +1,24 @@
+machine Discard /* A blocked begin is ignored, is not queued, and raises no begin or end for dependents. */
+
+sees DiscardCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ attempting
+  end
+
+  event discardLower /* A blocked begin is ignored, is not queued, and raises no begin or end for dependents. */
+  where
+  @grd_phase phase=attempting
+  then
+  @act_phase phase ≔ discardedAttempt
+  end
+
+end

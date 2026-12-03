@@ -1,0 +1,24 @@
+machine ExprAdmit /* expr is evaluated each time the element becomes active. True, or any error including a missing expression engine, leaves the element in force. An expression that cannot be resolved to a boolean is ignored. */
+
+sees ExprAdmitCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event admitExpr /* expr is evaluated each time the element becomes active. True, or any error including a missing expression engine, leaves the element in force. An expression that cannot be resolved to a boolean is ignored. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ admitted
+  end
+
+end
