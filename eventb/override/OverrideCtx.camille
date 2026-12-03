@@ -1,0 +1,13 @@
+context OverrideCtx /* lower or higher. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  lower
+  higher
+
+axioms
+  @phases partition(Phase,{lower},{higher}) /* The two phase constants. */
+
+end

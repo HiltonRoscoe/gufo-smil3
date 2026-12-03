@@ -1,0 +1,13 @@
+context DisplayShowCtx /* paused or visible. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  paused
+  visible
+
+axioms
+  @phases partition(Phase,{paused},{visible}) /* The two phase constants. */
+
+end

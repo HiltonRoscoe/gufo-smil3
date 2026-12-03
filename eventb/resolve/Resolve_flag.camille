@@ -1,0 +1,32 @@
+machine Resolve_flag /* The same step, with a flag for the after-state. */
+
+refines Resolve
+
+sees ResolveCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  resolvedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag resolvedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=resolved⇔resolvedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ unresolved
+  @init_flag resolvedNote ≔ FALSE
+  end
+
+  event resolveTime /* A begin or end time becomes resolved when its syncbase resolves or its event occurs. */
+  refines resolveTime
+  where
+  @grd_phase phase=unresolved
+  then
+  @act_phase phase ≔ resolved
+  @act_flag resolvedNote ≔ TRUE
+  end
+
+end

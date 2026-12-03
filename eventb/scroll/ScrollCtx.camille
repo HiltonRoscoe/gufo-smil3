@@ -1,0 +1,13 @@
+context ScrollCtx /* rest or scrolling. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  rest
+  scrolling
+
+axioms
+  @phases partition(Phase,{rest},{scrolling}) /* The two phase constants. */
+
+end

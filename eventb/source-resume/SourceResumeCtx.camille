@@ -1,0 +1,13 @@
+context SourceResumeCtx /* sourcePaused or sourceResumed. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  sourcePaused
+  sourceResumed
+
+axioms
+  @phases partition(Phase,{sourcePaused},{sourceResumed}) /* The two phase constants. */
+
+end

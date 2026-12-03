@@ -1,0 +1,24 @@
+machine Defer /* A lower-priority or peer begin is deferred until the active child completes. */
+
+sees DeferCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ attempting
+  end
+
+  event deferLower /* A lower-priority or peer begin is deferred until the active child completes. */
+  where
+  @grd_phase phase=attempting
+  then
+  @act_phase phase ≔ deferred
+  end
+
+end

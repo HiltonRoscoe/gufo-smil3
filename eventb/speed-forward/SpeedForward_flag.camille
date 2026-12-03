@@ -1,0 +1,32 @@
+machine SpeedForward_flag /* The same step, with a flag for the after-state. */
+
+refines SpeedForward
+
+sees SpeedForwardCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  spedForward /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag spedForward∈BOOL /* The flag is Boolean. */
+  @glue phase=forward⇔spedForward=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ nominal
+  @init_flag spedForward ≔ FALSE
+  end
+
+  event applyForward /* A positive speed scales element progress forward relative to the parent. A speed of 0 is ignored and does not enable this step. */
+  refines applyForward
+  where
+  @grd_phase phase=nominal
+  then
+  @act_phase phase ≔ forward
+  @act_flag spedForward ≔ TRUE
+  end
+
+end

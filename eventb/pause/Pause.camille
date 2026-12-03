@@ -1,0 +1,24 @@
+machine Pause /* A higher-priority or peer interrupt pauses the active child and queues it. */
+
+sees PauseCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ playing
+  end
+
+  event pauseHigher /* A higher-priority or peer interrupt pauses the active child and queues it. */
+  where
+  @grd_phase phase=playing
+  then
+  @act_phase phase ≔ paused
+  end
+
+end

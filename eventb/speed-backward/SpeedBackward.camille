@@ -1,0 +1,24 @@
+machine SpeedBackward /* A negative speed plays the element backwards when the simple and active durations are resolved and are not indefinite. A speed of 0 does not enable this step. */
+
+sees SpeedBackwardCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ nominal
+  end
+
+  event applyBackward /* A negative speed plays the element backwards when the simple and active durations are resolved and are not indefinite. A speed of 0 does not enable this step. */
+  where
+  @grd_phase phase=nominal
+  then
+  @act_phase phase ≔ backward
+  end
+
+end

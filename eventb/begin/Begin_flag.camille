@@ -1,0 +1,56 @@
+machine Begin_flag /* The same step, with a flag for the after-state. */
+
+refines Begin
+
+sees BeginCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  begun /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag begun∈BOOL /* The flag is Boolean. */
+  @glue phase=active⇔begun=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ inactive
+  @init_cause cause ≔ viaSchedule
+  @init_flag begun ≔ FALSE
+  end
+
+  event beginActive /* The active duration begins from the inactive phase. */
+  refines beginActive
+  where
+  @grd_phase phase=inactive
+  @grd_cause cause=viaSchedule
+  then
+  @act_phase phase ≔ active
+  @act_flag begun ≔ TRUE
+  end
+
+  event beginByLink /* When a link is traversed, an element that is not active begins. The link activation is not limited by the parent time container. */
+  refines beginActive
+  where
+  @grd_phase phase=inactive
+  @grd_cause cause=viaLink
+  then
+  @act_phase phase ≔ active
+  @act_flag begun ≔ TRUE
+  end
+
+  event beginByDom /* A repeated DOM begin request begins the element. */
+  refines beginActive
+  where
+  @grd_phase phase=inactive
+  @grd_cause cause=viaDom
+  then
+  @act_phase phase ≔ active
+  @act_flag begun ≔ TRUE
+  end
+
+end

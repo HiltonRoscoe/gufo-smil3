@@ -1,0 +1,13 @@
+context SwitchCtx /* open or chosen. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  open
+  chosen
+
+axioms
+  @phases partition(Phase,{open},{chosen}) /* The two phase constants. */
+
+end

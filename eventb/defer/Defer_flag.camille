@@ -1,0 +1,46 @@
+machine Defer_flag /* The same step, with a flag for the after-state. */
+
+refines Defer
+
+sees DeferCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  deferredNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag deferredNote∈BOOL /* The flag is Boolean. */
+  @glue phase=deferred⇔deferredNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ attempting
+  @init_cause cause ≔ viaLower
+  @init_flag deferredNote ≔ FALSE
+  end
+
+  event deferLower /* lower defer waits until the active child completes. That is the default for lower. */
+  refines deferLower
+  where
+  @grd_phase phase=attempting
+  @grd_cause cause=viaLower
+  then
+  @act_phase phase ≔ deferred
+  @act_flag deferredNote ≔ TRUE
+  end
+
+  event deferPeer /* peers defer waits instead of interrupting the active child. */
+  refines deferLower
+  where
+  @grd_phase phase=attempting
+  @grd_cause cause=viaPeer
+  then
+  @act_phase phase ≔ deferred
+  @act_flag deferredNote ≔ TRUE
+  end
+
+end

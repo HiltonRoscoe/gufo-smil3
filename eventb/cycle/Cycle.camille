@@ -1,0 +1,24 @@
+machine Cycle /* When a second visit detects a cycle, that change notice is ignored and the propagation stops. The time graph is machine state. */
+
+sees CycleCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event ignoreCycle /* When a second visit detects a cycle, that change notice is ignored and the propagation stops. The time graph is machine state. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ ignored
+  end
+
+end

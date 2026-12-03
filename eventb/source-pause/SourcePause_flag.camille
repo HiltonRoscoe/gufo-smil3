@@ -1,0 +1,32 @@
+machine SourcePause_flag /* The same step, with a flag for the after-state. */
+
+refines SourcePause
+
+sees SourcePauseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  sourcePausedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag sourcePausedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=sourcePaused⇔sourcePausedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag sourcePausedNote ≔ FALSE
+  end
+
+  event pauseSource /* sourcePlaystate pause pauses the presentation that contains the link when the link is traversed. */
+  refines pauseSource
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ sourcePaused
+  @act_flag sourcePausedNote ≔ TRUE
+  end
+
+end

@@ -1,0 +1,46 @@
+machine Seq_flag /* The same step, with a flag for the after-state. */
+
+refines Seq
+
+sees SeqCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  advanced /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag advanced∈BOOL /* The flag is Boolean. */
+  @glue phase=later⇔advanced=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ earlier
+  @init_cause cause ≔ viaSchedule
+  @init_flag advanced ≔ FALSE
+  end
+
+  event advanceSeq /* The next child begins when the previous child reaches its active end. */
+  refines advanceSeq
+  where
+  @grd_phase phase=earlier
+  @grd_cause cause=viaSchedule
+  then
+  @act_phase phase ≔ later
+  @act_flag advanced ≔ TRUE
+  end
+
+  event seekSeq /* A link seek to an inactive seq child moves the sequence so that only the target child is active. */
+  refines advanceSeq
+  where
+  @grd_phase phase=earlier
+  @grd_cause cause=viaSeek
+  then
+  @act_phase phase ≔ later
+  @act_flag advanced ≔ TRUE
+  end
+
+end

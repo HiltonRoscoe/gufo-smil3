@@ -1,0 +1,13 @@
+context ReleaseHoldCtx /* frozen or released. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  frozen
+  released
+
+axioms
+  @phases partition(Phase,{frozen},{released}) /* The two phase constants. */
+
+end

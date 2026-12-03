@@ -1,0 +1,13 @@
+context HoldCtx /* effect or held. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  effect
+  held
+
+axioms
+  @phases partition(Phase,{effect},{held}) /* The two phase constants. */
+
+end

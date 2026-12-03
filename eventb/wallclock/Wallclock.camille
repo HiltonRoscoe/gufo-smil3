@@ -1,0 +1,24 @@
+machine Wallclock /* When the document begins, the wall-clock begin is noted and saved. */
+
+sees WallclockCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event noteWallclock /* When the document begins, the wall-clock begin is noted and saved. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ saved
+  end
+
+end

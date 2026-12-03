@@ -1,0 +1,13 @@
+context WallclockCtx /* pending or saved. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  saved
+
+axioms
+  @phases partition(Phase,{pending},{saved}) /* The two phase constants. */
+
+end

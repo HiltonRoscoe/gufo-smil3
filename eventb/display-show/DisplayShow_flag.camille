@@ -1,0 +1,32 @@
+machine DisplayShow_flag /* The same step, with a flag for the after-state. */
+
+refines DisplayShow
+
+sees DisplayShowCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  shownNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag shownNote∈BOOL /* The flag is Boolean. */
+  @glue phase=visible⇔shownNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  @init_flag shownNote ≔ FALSE
+  end
+
+  event displayShow /* pauseDisplay show keeps the effect of the paused element, including its rendering. That is the default. */
+  refines displayShow
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ visible
+  @act_flag shownNote ≔ TRUE
+  end
+
+end

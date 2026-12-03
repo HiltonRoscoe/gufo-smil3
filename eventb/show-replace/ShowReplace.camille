@@ -1,0 +1,24 @@
+machine ShowReplace /* show replace pauses the current presentation and replaces it with the destination. */
+
+sees ShowReplaceCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event replacePresentation /* show replace pauses the current presentation and replaces it with the destination. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ replaced
+  end
+
+end

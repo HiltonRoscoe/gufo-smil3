@@ -1,0 +1,13 @@
+context ResolveCtx /* unresolved or resolved. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  unresolved
+  resolved
+
+axioms
+  @phases partition(Phase,{unresolved},{resolved}) /* The two phase constants. */
+
+end

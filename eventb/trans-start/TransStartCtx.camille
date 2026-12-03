@@ -1,0 +1,13 @@
+context TransStartCtx /* idle or background. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  idle
+  background
+
+axioms
+  @phases partition(Phase,{idle},{background}) /* The two phase constants. */
+
+end

@@ -1,0 +1,32 @@
+machine ExprReject_flag /* The same step, with a flag for the after-state. */
+
+refines ExprReject
+
+sees ExprRejectCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  rejectedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag rejectedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=rejected⇔rejectedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag rejectedNote ≔ FALSE
+  end
+
+  event rejectExpr /* A false expr result ignores the element and its descendants. */
+  refines rejectExpr
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ rejected
+  @act_flag rejectedNote ≔ TRUE
+  end
+
+end

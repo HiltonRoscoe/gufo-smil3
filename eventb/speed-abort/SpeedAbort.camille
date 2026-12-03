@@ -1,0 +1,24 @@
+machine SpeedAbort /* If the cascaded speed is negative and the duration is unresolved or indefinite, the element begins and immediately ends, as though its active duration were 0. */
+
+sees SpeedAbortCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ open
+  end
+
+  event abortBackward /* If the cascaded speed is negative and the duration is unresolved or indefinite, the element begins and immediately ends, as though its active duration were 0. */
+  where
+  @grd_phase phase=open
+  then
+  @act_phase phase ≔ empty
+  end
+
+end

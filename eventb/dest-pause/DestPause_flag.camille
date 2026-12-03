@@ -1,0 +1,32 @@
+machine DestPause_flag /* The same step, with a flag for the after-state. */
+
+refines DestPause
+
+sees DestPauseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  destPausedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag destPausedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=destinationPaused⇔destPausedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag destPausedNote ≔ FALSE
+  end
+
+  event pauseDestination /* destinationPlaystate pause displays the destination paused at the point given by the link reference. */
+  refines pauseDestination
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ destinationPaused
+  @act_flag destPausedNote ≔ TRUE
+  end
+
+end

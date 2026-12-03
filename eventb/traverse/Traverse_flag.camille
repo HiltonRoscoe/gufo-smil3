@@ -1,0 +1,46 @@
+machine Traverse_flag /* The same step, with a flag for the after-state. */
+
+refines Traverse
+
+sees TraverseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  cause /* Which enabling condition is present. */
+  traversedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_cause cause∈Cause /* The enabling condition is one of the cause constants. */
+  @typing_flag traversedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=traversed⇔traversedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ armed
+  @init_cause cause ≔ viaTrigger
+  @init_flag traversedNote ≔ FALSE
+  end
+
+  event traverseLink /* Any one of the specified triggers activates the traversal. The triggers are combined by disjunction. */
+  refines traverseLink
+  where
+  @grd_phase phase=armed
+  @grd_cause cause=viaTrigger
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedNote ≔ TRUE
+  end
+
+  event traverseOnLoad /* actuate onLoad traverses the link when the linking element becomes active. */
+  refines traverseLink
+  where
+  @grd_phase phase=armed
+  @grd_cause cause=viaOnLoad
+  then
+  @act_phase phase ≔ traversed
+  @act_flag traversedNote ≔ TRUE
+  end
+
+end

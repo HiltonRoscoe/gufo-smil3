@@ -1,0 +1,32 @@
+machine Switch_flag /* The same step, with a flag for the after-state. */
+
+refines Switch
+
+sees SwitchCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  chosenNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag chosenNote∈BOOL /* The flag is Boolean. */
+  @glue phase=chosen⇔chosenNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ open
+  @init_flag chosenNote ≔ FALSE
+  end
+
+  event selectFirst /* A switch chooses the first child that fulfills its conditions. */
+  refines selectFirst
+  where
+  @grd_phase phase=open
+  then
+  @act_phase phase ≔ chosen
+  @act_flag chosenNote ≔ TRUE
+  end
+
+end

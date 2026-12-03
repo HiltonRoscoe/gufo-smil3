@@ -1,0 +1,24 @@
+machine Stop /* If one child begins while another is playing, the child that was playing is stopped. */
+
+sees StopCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ playing
+  end
+
+  event stopExcl /* If one child begins while another is playing, the child that was playing is stopped. */
+  where
+  @grd_phase phase=playing
+  then
+  @act_phase phase ≔ stopped
+  end
+
+end

@@ -1,0 +1,24 @@
+machine Propagate /* A begin or end that resolves to a time in the past is propagated to synchronization dependents. */
+
+sees PropagateCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ past
+  end
+
+  event propagatePast /* A begin or end that resolves to a time in the past is propagated to synchronization dependents. */
+  where
+  @grd_phase phase=past
+  then
+  @act_phase phase ≔ propagated
+  end
+
+end

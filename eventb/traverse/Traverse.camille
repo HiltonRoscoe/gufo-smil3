@@ -1,0 +1,24 @@
+machine Traverse /* Traversal occurs when one triggering condition is met while the anchor is active. */
+
+sees TraverseCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ armed
+  end
+
+  event traverseLink /* Traversal occurs when one triggering condition is met while the anchor is active. */
+  where
+  @grd_phase phase=armed
+  then
+  @act_phase phase ≔ traversed
+  end
+
+end

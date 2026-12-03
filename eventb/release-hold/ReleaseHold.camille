@@ -1,0 +1,24 @@
+machine ReleaseHold /* A held element extends only to the end of the parent simple duration, and is then no longer held. */
+
+sees ReleaseHoldCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ frozen
+  end
+
+  event releaseHold /* A held element extends only to the end of the parent simple duration, and is then no longer held. */
+  where
+  @grd_phase phase=frozen
+  then
+  @act_phase phase ≔ released
+  end
+
+end

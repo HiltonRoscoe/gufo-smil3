@@ -1,0 +1,24 @@
+machine SourceStop /* sourcePlaystate stop resets the presentation that contains the link to its beginning. The destination ending does not restart it. */
+
+sees SourceStopCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event stopSource /* sourcePlaystate stop resets the presentation that contains the link to its beginning. The destination ending does not restart it. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ sourceReset
+  end
+
+end

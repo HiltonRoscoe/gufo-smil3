@@ -1,0 +1,13 @@
+context ShowNewCtx /* pending or newContext. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  newContext
+
+axioms
+  @phases partition(Phase,{pending},{newContext}) /* The two phase constants. */
+
+end

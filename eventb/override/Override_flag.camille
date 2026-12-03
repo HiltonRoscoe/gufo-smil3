@@ -1,0 +1,32 @@
+machine Override_flag /* The same step, with a flag for the after-state. */
+
+refines Override
+
+sees OverrideCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  overridden /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag overridden∈BOOL /* The flag is Boolean. */
+  @glue phase=higher⇔overridden=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ lower
+  @init_flag overridden ≔ FALSE
+  end
+
+  event overrideLower /* When two animations of one attribute overlap, the higher-priority animation overrides the lower one. */
+  refines overrideLower
+  where
+  @grd_phase phase=lower
+  then
+  @act_phase phase ≔ higher
+  @act_flag overridden ≔ TRUE
+  end
+
+end

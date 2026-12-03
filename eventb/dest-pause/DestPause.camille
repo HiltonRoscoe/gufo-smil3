@@ -1,0 +1,24 @@
+machine DestPause /* destinationPlaystate pause displays the destination paused at the point given by the link reference. */
+
+sees DestPauseCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event pauseDestination /* destinationPlaystate pause displays the destination paused at the point given by the link reference. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ destinationPaused
+  end
+
+end

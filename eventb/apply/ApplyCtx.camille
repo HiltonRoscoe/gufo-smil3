@@ -1,0 +1,17 @@
+context ApplyCtx /* underlying or effect. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  underlying
+  effect
+  viaReplace
+  viaAdditive
+
+axioms
+  @phases partition(Phase,{underlying},{effect}) /* The two phase constants. */
+  @causes partition(Cause,{viaReplace},{viaAdditive}) /* The enabling conditions. */
+
+end

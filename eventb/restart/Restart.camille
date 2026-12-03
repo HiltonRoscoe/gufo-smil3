@@ -1,0 +1,24 @@
+machine Restart /* Restart always may restart the element at any time. Earlier effects, including fill, are no longer applied, and only the new interval is reflected. */
+
+sees RestartCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ applied
+  end
+
+  event restartAlways /* Restart always may restart the element at any time. Earlier effects, including fill, are no longer applied, and only the new interval is reflected. */
+  where
+  @grd_phase phase=applied
+  then
+  @act_phase phase ≔ clearedEffects
+  end
+
+end

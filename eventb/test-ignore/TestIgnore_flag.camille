@@ -1,0 +1,32 @@
+machine TestIgnore_flag /* The same step, with a flag for the after-state. */
+
+refines TestIgnore
+
+sees TestIgnoreCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  skippedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag skippedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=skipped⇔skippedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag skippedNote ≔ FALSE
+  end
+
+  event ignoreTest /* When a system test attribute evaluates to false, the element that carries it is ignored. The test flag is machine state. */
+  refines ignoreTest
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ skipped
+  @act_flag skippedNote ≔ TRUE
+  end
+
+end

@@ -1,0 +1,24 @@
+machine Resume /* A paused child resumes when the interrupting element completes its active duration. */
+
+sees ResumeCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  end
+
+  event resumeChild /* A paused child resumes when the interrupting element completes its active duration. */
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ resumed
+  end
+
+end

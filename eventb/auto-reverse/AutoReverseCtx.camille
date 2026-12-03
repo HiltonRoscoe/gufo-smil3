@@ -1,0 +1,13 @@
+context AutoReverseCtx /* forward or returnLeg. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  forward
+  returnLeg
+
+axioms
+  @phases partition(Phase,{forward},{returnLeg}) /* The two phase constants. */
+
+end

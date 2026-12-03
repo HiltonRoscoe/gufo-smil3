@@ -1,0 +1,13 @@
+context SourceStopCtx /* pending or sourceReset. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  sourceReset
+
+axioms
+  @phases partition(Phase,{pending},{sourceReset}) /* The two phase constants. */
+
+end

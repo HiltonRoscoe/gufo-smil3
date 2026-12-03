@@ -1,0 +1,13 @@
+context PropagateCtx /* past or propagated. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  past
+  propagated
+
+axioms
+  @phases partition(Phase,{past},{propagated}) /* The two phase constants. */
+
+end

@@ -1,0 +1,13 @@
+context ClearFillCtx /* frozen or cleared. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  frozen
+  cleared
+
+axioms
+  @phases partition(Phase,{frozen},{cleared}) /* The two phase constants. */
+
+end

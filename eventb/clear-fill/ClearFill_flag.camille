@@ -1,0 +1,32 @@
+machine ClearFill_flag /* The same step, with a flag for the after-state. */
+
+refines ClearFill
+
+sees ClearFillCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  clearedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag clearedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=cleared⇔clearedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ frozen
+  @init_flag clearedNote ≔ FALSE
+  end
+
+  event clearTransitionFill /* At the end of the transition, fill transition removes the element. */
+  refines clearTransitionFill
+  where
+  @grd_phase phase=frozen
+  then
+  @act_phase phase ≔ cleared
+  @act_flag clearedNote ≔ TRUE
+  end
+
+end

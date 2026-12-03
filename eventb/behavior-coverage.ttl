@@ -1,0 +1,2759 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+
+# Behavioral sentences of SMIL 3.0 read as Rodin components.
+# Not part of the reasoned ontology. No reasoned module imports this document
+# or the Event-B coverage vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/smil#eventb-behavior> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SMIL 3.0 behavioral Event-B coverage"@en ;
+    rdfs:comment "Timing, animation, linking, transitions, speed, state tests, and text motion. One sentence per row."@en .
+
+smil:EventB-wallclock-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "WallclockCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or saved."@en ;
+    rdfs:label "wallclock phase"@en .
+
+smil:EventB-wallclock-noteWallclock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Presentation> ;
+    ebcov:rodinComponent "Wallclock.bum" ;
+    ebcov:rodinElement "noteWallclock" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ saved" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Presentation; carrier: none; class: Transition; claim: phase=pending, then phase ≔ saved. When the document begins, the wall-clock begin is noted and saved."@en ;
+    rdfs:label "wallclock noteWallclock"@en .
+
+smil:EventB-wallclock-noteWallclock-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Presentation> ;
+    ebcov:rodinComponent "Wallclock_flag.bum" ;
+    ebcov:rodinElement "noteWallclock" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ saved" ;
+    ebcov:action "savedNote ≔ TRUE" ;
+    ebcov:refines "noteWallclock" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Presentation; carrier: none; class: Transition; claim: phase=pending, then phase ≔ saved and savedNote ≔ TRUE. When the document begins, the wall-clock begin is noted and saved."@en ;
+    rdfs:label "wallclock noteWallclock refinement"@en .
+
+smil:EventB-wallclock-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Presentation> ;
+    ebcov:rodinComponent "Wallclock_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Presentation; carrier: none; class: Transition; claim: phase=saved exactly when savedNote is TRUE."@en ;
+    rdfs:label "wallclock gluing invariant"@en .
+
+smil:EventB-wallclock-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Wallclock_flag.bum" ;
+    ebcov:rodinElement "savedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: savedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "wallclock flag"@en .
+
+smil:EventB-resolve-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ResolveCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is unresolved or resolved."@en ;
+    rdfs:label "resolve phase"@en .
+
+smil:EventB-resolve-resolveTime a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Resolve.bum" ;
+    ebcov:rodinElement "resolveTime" ;
+    ebcov:guard "phase=unresolved" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=unresolved, then phase ≔ resolved. A begin or end time becomes resolved when its syncbase resolves or its event occurs."@en ;
+    rdfs:label "resolve resolveTime"@en .
+
+smil:EventB-resolve-resolveTime-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Resolve_flag.bum" ;
+    ebcov:rodinElement "resolveTime" ;
+    ebcov:guard "phase=unresolved" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "resolvedNote ≔ TRUE" ;
+    ebcov:refines "resolveTime" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=unresolved, then phase ≔ resolved and resolvedNote ≔ TRUE. A begin or end time becomes resolved when its syncbase resolves or its event occurs."@en ;
+    rdfs:label "resolve resolveTime refinement"@en .
+
+smil:EventB-resolve-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Resolve_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=resolved exactly when resolvedNote is TRUE."@en ;
+    rdfs:label "resolve gluing invariant"@en .
+
+smil:EventB-resolve-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Resolve_flag.bum" ;
+    ebcov:rodinElement "resolvedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: resolvedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "resolve flag"@en .
+
+smil:EventB-propagate-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PropagateCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is past or propagated."@en ;
+    rdfs:label "propagate phase"@en .
+
+smil:EventB-propagate-propagatePast a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Propagate.bum" ;
+    ebcov:rodinElement "propagatePast" ;
+    ebcov:guard "phase=past" ;
+    ebcov:action "phase ≔ propagated" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=past, then phase ≔ propagated. A begin or end that resolves to a time in the past is propagated to synchronization dependents."@en ;
+    rdfs:label "propagate propagatePast"@en .
+
+smil:EventB-propagate-propagatePast-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Propagate_flag.bum" ;
+    ebcov:rodinElement "propagatePast" ;
+    ebcov:guard "phase=past" ;
+    ebcov:action "phase ≔ propagated" ;
+    ebcov:action "propagatedNote ≔ TRUE" ;
+    ebcov:refines "propagatePast" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=past, then phase ≔ propagated and propagatedNote ≔ TRUE. A begin or end that resolves to a time in the past is propagated to synchronization dependents."@en ;
+    rdfs:label "propagate propagatePast refinement"@en .
+
+smil:EventB-propagate-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rodinComponent "Propagate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Transition; claim: phase=propagated exactly when propagatedNote is TRUE."@en ;
+    rdfs:label "propagate gluing invariant"@en .
+
+smil:EventB-propagate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Propagate_flag.bum" ;
+    ebcov:rodinElement "propagatedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: propagatedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "propagate flag"@en .
+
+smil:EventB-begin-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BeginCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is inactive or active."@en ;
+    rdfs:label "begin phase"@en .
+
+smil:EventB-begin-beginActive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Begin.bum" ;
+    ebcov:rodinElement "beginActive" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:action "phase ≔ active" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive, then phase ≔ active. An element becomes active when its active duration begins."@en ;
+    rdfs:label "begin beginActive"@en .
+
+smil:EventB-begin-beginActive-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Begin_flag.bum" ;
+    ebcov:rodinElement "beginActive" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:guard "cause=viaSchedule" ;
+    ebcov:action "phase ≔ active" ;
+    ebcov:action "begun ≔ TRUE" ;
+    ebcov:refines "beginActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive and cause=viaSchedule, then phase ≔ active and begun ≔ TRUE. The active duration begins from the inactive phase."@en ;
+    rdfs:label "begin beginActive refinement"@en .
+
+smil:EventB-begin-beginByLink-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Begin_flag.bum" ;
+    ebcov:rodinElement "beginByLink" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:guard "cause=viaLink" ;
+    ebcov:action "phase ≔ active" ;
+    ebcov:action "begun ≔ TRUE" ;
+    ebcov:refines "beginActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive and cause=viaLink, then phase ≔ active and begun ≔ TRUE. When a link is traversed, an element that is not active begins. The link activation is not limited by the parent time container."@en ;
+    rdfs:label "begin beginByLink refinement"@en .
+
+smil:EventB-begin-beginByDom-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Begin_flag.bum" ;
+    ebcov:rodinElement "beginByDom" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:guard "cause=viaDom" ;
+    ebcov:action "phase ≔ active" ;
+    ebcov:action "begun ≔ TRUE" ;
+    ebcov:refines "beginActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive and cause=viaDom, then phase ≔ active and begun ≔ TRUE. A repeated DOM begin request begins the element."@en ;
+    rdfs:label "begin beginByDom refinement"@en .
+
+smil:EventB-begin-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Begin_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active exactly when begun is TRUE."@en ;
+    rdfs:label "begin gluing invariant"@en .
+
+smil:EventB-begin-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Begin_flag.bum" ;
+    ebcov:rodinElement "begun" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: begun records the after-state. It is not a second situation class."@en ;
+    rdfs:label "begin flag"@en .
+
+smil:EventB-end-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EndCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is active or inactive."@en ;
+    rdfs:label "end phase"@en .
+
+smil:EventB-end-endActive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "End.bum" ;
+    ebcov:rodinElement "endActive" ;
+    ebcov:guard "phase=active" ;
+    ebcov:action "phase ≔ inactive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active, then phase ≔ inactive. An element becomes inactive when its active duration ends."@en ;
+    rdfs:label "end endActive"@en .
+
+smil:EventB-end-endActive-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "End_flag.bum" ;
+    ebcov:rodinElement "endActive" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaEnd" ;
+    ebcov:action "phase ≔ inactive" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:refines "endActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaEnd, then phase ≔ inactive and ended ≔ TRUE. The active duration ends and the element is inactive outside that interval."@en ;
+    rdfs:label "end endActive refinement"@en .
+
+smil:EventB-end-endByRemove-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "End_flag.bum" ;
+    ebcov:rodinElement "endByRemove" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaRemove" ;
+    ebcov:action "phase ≔ inactive" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:refines "endActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaRemove, then phase ≔ inactive and ended ≔ TRUE. fill remove does not extend the element past the last instance of the simple duration."@en ;
+    rdfs:label "end endByRemove refinement"@en .
+
+smil:EventB-end-endByRestart-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "End_flag.bum" ;
+    ebcov:rodinElement "endByRestart" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaRestart" ;
+    ebcov:action "phase ≔ inactive" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:refines "endActive" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaRestart, then phase ≔ inactive and ended ≔ TRUE. An active element that restarts first ends the active duration. That ending is not subject to min."@en ;
+    rdfs:label "end endByRestart refinement"@en .
+
+smil:EventB-end-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "End_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive exactly when ended is TRUE."@en ;
+    rdfs:label "end gluing invariant"@en .
+
+smil:EventB-end-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "End_flag.bum" ;
+    ebcov:rodinElement "ended" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: ended records the after-state. It is not a second situation class."@en ;
+    rdfs:label "end flag"@en .
+
+smil:EventB-freeze-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FreezeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is active or frozen."@en ;
+    rdfs:label "freeze phase"@en .
+
+smil:EventB-freeze-freezeFill a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Freeze.bum" ;
+    ebcov:rodinElement "freezeFill" ;
+    ebcov:guard "phase=active" ;
+    ebcov:action "phase ≔ frozen" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active, then phase ≔ frozen. fill freeze extends the element by freezing its state at the last instance of the simple duration."@en ;
+    rdfs:label "freeze freezeFill"@en .
+
+smil:EventB-freeze-freezeFill-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Freeze_flag.bum" ;
+    ebcov:rodinElement "freezeFill" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaFreeze" ;
+    ebcov:action "phase ≔ frozen" ;
+    ebcov:action "frozenNote ≔ TRUE" ;
+    ebcov:refines "freezeFill" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaFreeze, then phase ≔ frozen and frozenNote ≔ TRUE. The parent time container determines how long the frozen element remains."@en ;
+    rdfs:label "freeze freezeFill refinement"@en .
+
+smil:EventB-freeze-freezeHold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Freeze_flag.bum" ;
+    ebcov:rodinElement "freezeHold" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaHold" ;
+    ebcov:action "phase ≔ frozen" ;
+    ebcov:action "frozenNote ≔ TRUE" ;
+    ebcov:refines "freezeFill" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaHold, then phase ≔ frozen and frozenNote ≔ TRUE. fill hold freezes the element through the end of the parent simple duration, whichever time container type the parent is."@en ;
+    rdfs:label "freeze freezeHold refinement"@en .
+
+smil:EventB-freeze-freezeTransition-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Freeze_flag.bum" ;
+    ebcov:rodinElement "freezeTransition" ;
+    ebcov:guard "phase=active" ;
+    ebcov:guard "cause=viaTransition" ;
+    ebcov:action "phase ≔ frozen" ;
+    ebcov:action "frozenNote ≔ TRUE" ;
+    ebcov:refines "freezeFill" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=active and cause=viaTransition, then phase ≔ frozen and frozenNote ≔ TRUE. fill transition freezes like fill freeze until the transition ends."@en ;
+    rdfs:label "freeze freezeTransition refinement"@en .
+
+smil:EventB-freeze-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Freeze_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=frozen exactly when frozenNote is TRUE."@en ;
+    rdfs:label "freeze gluing invariant"@en .
+
+smil:EventB-freeze-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Freeze_flag.bum" ;
+    ebcov:rodinElement "frozenNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: frozenNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "freeze flag"@en .
+
+smil:EventB-clear-fill-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ClearFillCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is frozen or cleared."@en ;
+    rdfs:label "clear-fill phase"@en .
+
+smil:EventB-clear-fill-clearTransitionFill a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ClearFill.bum" ;
+    ebcov:rodinElement "clearTransitionFill" ;
+    ebcov:guard "phase=frozen" ;
+    ebcov:action "phase ≔ cleared" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=frozen, then phase ≔ cleared. At the end of the transition, fill transition removes the element."@en ;
+    rdfs:label "clear-fill clearTransitionFill"@en .
+
+smil:EventB-clear-fill-clearTransitionFill-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ClearFill_flag.bum" ;
+    ebcov:rodinElement "clearTransitionFill" ;
+    ebcov:guard "phase=frozen" ;
+    ebcov:action "phase ≔ cleared" ;
+    ebcov:action "clearedNote ≔ TRUE" ;
+    ebcov:refines "clearTransitionFill" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=frozen, then phase ≔ cleared and clearedNote ≔ TRUE. At the end of the transition, fill transition removes the element."@en ;
+    rdfs:label "clear-fill clearTransitionFill refinement"@en .
+
+smil:EventB-clear-fill-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ClearFill_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=cleared exactly when clearedNote is TRUE."@en ;
+    rdfs:label "clear-fill gluing invariant"@en .
+
+smil:EventB-clear-fill-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ClearFill_flag.bum" ;
+    ebcov:rodinElement "clearedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: clearedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "clear-fill flag"@en .
+
+smil:EventB-release-hold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ReleaseHoldCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is frozen or released."@en ;
+    rdfs:label "release-hold phase"@en .
+
+smil:EventB-release-hold-releaseHold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ReleaseHold.bum" ;
+    ebcov:rodinElement "releaseHold" ;
+    ebcov:guard "phase=frozen" ;
+    ebcov:action "phase ≔ released" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=frozen, then phase ≔ released. A held element extends only to the end of the parent simple duration, and is then no longer held."@en ;
+    rdfs:label "release-hold releaseHold"@en .
+
+smil:EventB-release-hold-releaseHold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ReleaseHold_flag.bum" ;
+    ebcov:rodinElement "releaseHold" ;
+    ebcov:guard "phase=frozen" ;
+    ebcov:action "phase ≔ released" ;
+    ebcov:action "releasedNote ≔ TRUE" ;
+    ebcov:refines "releaseHold" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=frozen, then phase ≔ released and releasedNote ≔ TRUE. A held element extends only to the end of the parent simple duration, and is then no longer held."@en ;
+    rdfs:label "release-hold releaseHold refinement"@en .
+
+smil:EventB-release-hold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ReleaseHold_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=released exactly when releasedNote is TRUE."@en ;
+    rdfs:label "release-hold gluing invariant"@en .
+
+smil:EventB-release-hold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReleaseHold_flag.bum" ;
+    ebcov:rodinElement "releasedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: releasedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "release-hold flag"@en .
+
+smil:EventB-restart-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RestartCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is applied or clearedEffects."@en ;
+    rdfs:label "restart phase"@en .
+
+smil:EventB-restart-restartAlways a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Restart.bum" ;
+    ebcov:rodinElement "restartAlways" ;
+    ebcov:guard "phase=applied" ;
+    ebcov:action "phase ≔ clearedEffects" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=applied, then phase ≔ clearedEffects. Restart always may restart the element at any time. Earlier effects, including fill, are no longer applied, and only the new interval is reflected."@en ;
+    rdfs:label "restart restartAlways"@en .
+
+smil:EventB-restart-restartAlways-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Restart_flag.bum" ;
+    ebcov:rodinElement "restartAlways" ;
+    ebcov:guard "phase=applied" ;
+    ebcov:guard "cause=viaAlways" ;
+    ebcov:action "phase ≔ clearedEffects" ;
+    ebcov:action "restartedNote ≔ TRUE" ;
+    ebcov:refines "restartAlways" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=applied and cause=viaAlways, then phase ≔ clearedEffects and restartedNote ≔ TRUE. The element may be restarted at any time, including while it is active."@en ;
+    rdfs:label "restart restartAlways refinement"@en .
+
+smil:EventB-restart-restartBeforeMin-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Restart_flag.bum" ;
+    ebcov:rodinElement "restartBeforeMin" ;
+    ebcov:guard "phase=applied" ;
+    ebcov:guard "cause=viaBeforeMin" ;
+    ebcov:action "phase ≔ clearedEffects" ;
+    ebcov:action "restartedNote ≔ TRUE" ;
+    ebcov:refines "restartAlways" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=applied and cause=viaBeforeMin, then phase ≔ clearedEffects and restartedNote ≔ TRUE. min does not prevent a restart before the minimum active duration is reached."@en ;
+    rdfs:label "restart restartBeforeMin refinement"@en .
+
+smil:EventB-restart-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "Restart_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=clearedEffects exactly when restartedNote is TRUE."@en ;
+    rdfs:label "restart gluing invariant"@en .
+
+smil:EventB-restart-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Restart_flag.bum" ;
+    ebcov:rodinElement "restartedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: restartedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "restart flag"@en .
+
+smil:EventB-restart-idle-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RestartIdleCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is inactive or restarted."@en ;
+    rdfs:label "restart-idle phase"@en .
+
+smil:EventB-restart-idle-restartWhenIdle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "RestartIdle.bum" ;
+    ebcov:rodinElement "restartWhenIdle" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:action "phase ≔ restarted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive, then phase ≔ restarted. restart whenNotActive may restart the element only while it is inactive. An attempt during the active duration is ignored and does not enable this step."@en ;
+    rdfs:label "restart-idle restartWhenIdle"@en .
+
+smil:EventB-restart-idle-restartWhenIdle-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "RestartIdle_flag.bum" ;
+    ebcov:rodinElement "restartWhenIdle" ;
+    ebcov:guard "phase=inactive" ;
+    ebcov:action "phase ≔ restarted" ;
+    ebcov:action "idleRestart ≔ TRUE" ;
+    ebcov:refines "restartWhenIdle" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=inactive, then phase ≔ restarted and idleRestart ≔ TRUE. restart whenNotActive may restart the element only while it is inactive. An attempt during the active duration is ignored and does not enable this step."@en ;
+    rdfs:label "restart-idle restartWhenIdle refinement"@en .
+
+smil:EventB-restart-idle-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "RestartIdle_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=restarted exactly when idleRestart is TRUE."@en ;
+    rdfs:label "restart-idle gluing invariant"@en .
+
+smil:EventB-restart-idle-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RestartIdle_flag.bum" ;
+    ebcov:rodinElement "idleRestart" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: idleRestart records the after-state. It is not a second situation class."@en ;
+    rdfs:label "restart-idle flag"@en .
+
+smil:EventB-reset-never-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ResetNeverCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is blocked or reopened."@en ;
+    rdfs:label "reset-never phase"@en .
+
+smil:EventB-reset-never-resetNever a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ResetNever.bum" ;
+    ebcov:rodinElement "resetNever" ;
+    ebcov:guard "phase=blocked" ;
+    ebcov:action "phase ≔ reopened" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=blocked, then phase ≔ reopened. restart never blocks another begin for the rest of the parent simple duration. A parent repeat or restart clears that block, and the element may begin again."@en ;
+    rdfs:label "reset-never resetNever"@en .
+
+smil:EventB-reset-never-resetNever-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ResetNever_flag.bum" ;
+    ebcov:rodinElement "resetNever" ;
+    ebcov:guard "phase=blocked" ;
+    ebcov:action "phase ≔ reopened" ;
+    ebcov:action "reopenedNote ≔ TRUE" ;
+    ebcov:refines "resetNever" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=blocked, then phase ≔ reopened and reopenedNote ≔ TRUE. restart never blocks another begin for the rest of the parent simple duration. A parent repeat or restart clears that block, and the element may begin again."@en ;
+    rdfs:label "reset-never resetNever refinement"@en .
+
+smil:EventB-reset-never-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rodinComponent "ResetNever_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Transition; claim: phase=reopened exactly when reopenedNote is TRUE."@en ;
+    rdfs:label "reset-never gluing invariant"@en .
+
+smil:EventB-reset-never-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ResetNever_flag.bum" ;
+    ebcov:rodinElement "reopenedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reopenedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "reset-never flag"@en .
+
+smil:EventB-cycle-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CycleCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or ignored."@en ;
+    rdfs:label "cycle phase"@en .
+
+smil:EventB-cycle-ignoreCycle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Cycle.bum" ;
+    ebcov:rodinElement "ignoreCycle" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, then phase ≔ ignored. When a second visit detects a cycle, that change notice is ignored and the propagation stops. The time graph is machine state."@en ;
+    rdfs:label "cycle ignoreCycle"@en .
+
+smil:EventB-cycle-ignoreCycle-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cycle_flag.bum" ;
+    ebcov:rodinElement "ignoreCycle" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:action "ignoredNote ≔ TRUE" ;
+    ebcov:refines "ignoreCycle" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, then phase ≔ ignored and ignoredNote ≔ TRUE. When a second visit detects a cycle, that change notice is ignored and the propagation stops. The time graph is machine state."@en ;
+    rdfs:label "cycle ignoreCycle refinement"@en .
+
+smil:EventB-cycle-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cycle_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ignored exactly when ignoredNote is TRUE."@en ;
+    rdfs:label "cycle gluing invariant"@en .
+
+smil:EventB-cycle-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cycle_flag.bum" ;
+    ebcov:rodinElement "ignoredNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: ignoredNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "cycle flag"@en .
+
+smil:EventB-seq-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SeqCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is earlier or later."@en ;
+    rdfs:label "seq phase"@en .
+
+smil:EventB-seq-advanceSeq a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer> ;
+    ebcov:rodinComponent "Seq.bum" ;
+    ebcov:rodinElement "advanceSeq" ;
+    ebcov:guard "phase=earlier" ;
+    ebcov:action "phase ≔ later" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer; class: Transition; claim: phase=earlier, then phase ≔ later. The implicit syncbase of a seq child is the active end of the previous child, and only one child is active."@en ;
+    rdfs:label "seq advanceSeq"@en .
+
+smil:EventB-seq-advanceSeq-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer> ;
+    ebcov:rodinComponent "Seq_flag.bum" ;
+    ebcov:rodinElement "advanceSeq" ;
+    ebcov:guard "phase=earlier" ;
+    ebcov:guard "cause=viaSchedule" ;
+    ebcov:action "phase ≔ later" ;
+    ebcov:action "advanced ≔ TRUE" ;
+    ebcov:refines "advanceSeq" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer; class: Transition; claim: phase=earlier and cause=viaSchedule, then phase ≔ later and advanced ≔ TRUE. The next child begins when the previous child reaches its active end."@en ;
+    rdfs:label "seq advanceSeq refinement"@en .
+
+smil:EventB-seq-seekSeq-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer> ;
+    ebcov:rodinComponent "Seq_flag.bum" ;
+    ebcov:rodinElement "seekSeq" ;
+    ebcov:guard "phase=earlier" ;
+    ebcov:guard "cause=viaSeek" ;
+    ebcov:action "phase ≔ later" ;
+    ebcov:action "advanced ≔ TRUE" ;
+    ebcov:refines "advanceSeq" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer; class: Transition; claim: phase=earlier and cause=viaSeek, then phase ≔ later and advanced ≔ TRUE. A link seek to an inactive seq child moves the sequence so that only the target child is active."@en ;
+    rdfs:label "seq seekSeq refinement"@en .
+
+smil:EventB-seq-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer> ;
+    ebcov:rodinComponent "Seq_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer; class: Transition; claim: phase=later exactly when advanced is TRUE."@en ;
+    rdfs:label "seq gluing invariant"@en .
+
+smil:EventB-seq-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Seq_flag.bum" ;
+    ebcov:rodinElement "advanced" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: advanced records the after-state. It is not a second situation class."@en ;
+    rdfs:label "seq flag"@en .
+
+smil:EventB-stop-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StopCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is playing or stopped."@en ;
+    rdfs:label "stop phase"@en .
+
+smil:EventB-stop-stopExcl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Stop.bum" ;
+    ebcov:rodinElement "stopExcl" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing, then phase ≔ stopped. If one child begins while another is playing, the child that was playing is stopped."@en ;
+    rdfs:label "stop stopExcl"@en .
+
+smil:EventB-stop-stopExcl-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Stop_flag.bum" ;
+    ebcov:rodinElement "stopExcl" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:guard "cause=viaExcl" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedNote ≔ TRUE" ;
+    ebcov:refines "stopExcl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing and cause=viaExcl, then phase ≔ stopped and stoppedNote ≔ TRUE. An excl child that begins while another is playing stops the one that was playing."@en ;
+    rdfs:label "stop stopExcl refinement"@en .
+
+smil:EventB-stop-stopHigher-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Stop_flag.bum" ;
+    ebcov:rodinElement "stopHigher" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:guard "cause=viaHigher" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedNote ≔ TRUE" ;
+    ebcov:refines "stopExcl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing and cause=viaHigher, then phase ≔ stopped and stoppedNote ≔ TRUE. A higher-priority child that begins stops the active child of this priority class."@en ;
+    rdfs:label "stop stopHigher refinement"@en .
+
+smil:EventB-stop-stopPeer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Stop_flag.bum" ;
+    ebcov:rodinElement "stopPeer" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:guard "cause=viaPeer" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedNote ≔ TRUE" ;
+    ebcov:refines "stopExcl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing and cause=viaPeer, then phase ≔ stopped and stoppedNote ≔ TRUE. A peer that begins stops the other active child. That is the default peer behavior."@en ;
+    rdfs:label "stop stopPeer refinement"@en .
+
+smil:EventB-stop-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Stop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=stopped exactly when stoppedNote is TRUE."@en ;
+    rdfs:label "stop gluing invariant"@en .
+
+smil:EventB-stop-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Stop_flag.bum" ;
+    ebcov:rodinElement "stoppedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: stoppedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "stop flag"@en .
+
+smil:EventB-pause-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PauseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is playing or paused."@en ;
+    rdfs:label "pause phase"@en .
+
+smil:EventB-pause-pauseHigher a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Pause.bum" ;
+    ebcov:rodinElement "pauseHigher" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:action "phase ≔ paused" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing, then phase ≔ paused. A higher-priority or peer interrupt pauses the active child and queues it."@en ;
+    rdfs:label "pause pauseHigher"@en .
+
+smil:EventB-pause-pauseHigher-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Pause_flag.bum" ;
+    ebcov:rodinElement "pauseHigher" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:guard "cause=viaHigher" ;
+    ebcov:action "phase ≔ paused" ;
+    ebcov:action "pausedNote ≔ TRUE" ;
+    ebcov:refines "pauseHigher" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing and cause=viaHigher, then phase ≔ paused and pausedNote ≔ TRUE. higher pause pauses the active child until the interrupter completes. That is the default for higher."@en ;
+    rdfs:label "pause pauseHigher refinement"@en .
+
+smil:EventB-pause-pausePeer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Pause_flag.bum" ;
+    ebcov:rodinElement "pausePeer" ;
+    ebcov:guard "phase=playing" ;
+    ebcov:guard "cause=viaPeer" ;
+    ebcov:action "phase ≔ paused" ;
+    ebcov:action "pausedNote ≔ TRUE" ;
+    ebcov:refines "pauseHigher" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=playing and cause=viaPeer, then phase ≔ paused and pausedNote ≔ TRUE. peers pause pauses the active child and adds it to the pause queue."@en ;
+    rdfs:label "pause pausePeer refinement"@en .
+
+smil:EventB-pause-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Pause_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=paused exactly when pausedNote is TRUE."@en ;
+    rdfs:label "pause gluing invariant"@en .
+
+smil:EventB-pause-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Pause_flag.bum" ;
+    ebcov:rodinElement "pausedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pausedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "pause flag"@en .
+
+smil:EventB-resume-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ResumeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is paused or resumed."@en ;
+    rdfs:label "resume phase"@en .
+
+smil:EventB-resume-resumeChild a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Resume.bum" ;
+    ebcov:rodinElement "resumeChild" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ resumed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=paused, then phase ≔ resumed. A paused child resumes when the interrupting element completes its active duration."@en ;
+    rdfs:label "resume resumeChild"@en .
+
+smil:EventB-resume-resumeChild-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Resume_flag.bum" ;
+    ebcov:rodinElement "resumeChild" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:guard "cause=viaHigher" ;
+    ebcov:action "phase ≔ resumed" ;
+    ebcov:action "resumedNote ≔ TRUE" ;
+    ebcov:refines "resumeChild" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=paused and cause=viaHigher, then phase ≔ resumed and resumedNote ≔ TRUE. The child paused by a higher-priority element resumes when that element completes."@en ;
+    rdfs:label "resume resumeChild refinement"@en .
+
+smil:EventB-resume-resumePeer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Resume_flag.bum" ;
+    ebcov:rodinElement "resumePeer" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:guard "cause=viaPeer" ;
+    ebcov:action "phase ≔ resumed" ;
+    ebcov:action "resumedNote ≔ TRUE" ;
+    ebcov:refines "resumeChild" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=paused and cause=viaPeer, then phase ≔ resumed and resumedNote ≔ TRUE. The child paused by a peer resumes when the interrupter completes."@en ;
+    rdfs:label "resume resumePeer refinement"@en .
+
+smil:EventB-resume-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer> ;
+    ebcov:rodinComponent "Resume_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExclusiveContainer; class: Transition; claim: phase=resumed exactly when resumedNote is TRUE."@en ;
+    rdfs:label "resume gluing invariant"@en .
+
+smil:EventB-resume-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Resume_flag.bum" ;
+    ebcov:rodinElement "resumedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: resumedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "resume flag"@en .
+
+smil:EventB-defer-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DeferCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is attempting or deferred."@en ;
+    rdfs:label "defer phase"@en .
+
+smil:EventB-defer-deferLower a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Defer.bum" ;
+    ebcov:rodinElement "deferLower" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:action "phase ≔ deferred" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting, then phase ≔ deferred. A lower-priority or peer begin is deferred until the active child completes."@en ;
+    rdfs:label "defer deferLower"@en .
+
+smil:EventB-defer-deferLower-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Defer_flag.bum" ;
+    ebcov:rodinElement "deferLower" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:guard "cause=viaLower" ;
+    ebcov:action "phase ≔ deferred" ;
+    ebcov:action "deferredNote ≔ TRUE" ;
+    ebcov:refines "deferLower" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting and cause=viaLower, then phase ≔ deferred and deferredNote ≔ TRUE. lower defer waits until the active child completes. That is the default for lower."@en ;
+    rdfs:label "defer deferLower refinement"@en .
+
+smil:EventB-defer-deferPeer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Defer_flag.bum" ;
+    ebcov:rodinElement "deferPeer" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:guard "cause=viaPeer" ;
+    ebcov:action "phase ≔ deferred" ;
+    ebcov:action "deferredNote ≔ TRUE" ;
+    ebcov:refines "deferLower" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting and cause=viaPeer, then phase ≔ deferred and deferredNote ≔ TRUE. peers defer waits instead of interrupting the active child."@en ;
+    rdfs:label "defer deferPeer refinement"@en .
+
+smil:EventB-defer-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Defer_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=deferred exactly when deferredNote is TRUE."@en ;
+    rdfs:label "defer gluing invariant"@en .
+
+smil:EventB-defer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Defer_flag.bum" ;
+    ebcov:rodinElement "deferredNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: deferredNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "defer flag"@en .
+
+smil:EventB-discard-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DiscardCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is attempting or discardedAttempt."@en ;
+    rdfs:label "discard phase"@en .
+
+smil:EventB-discard-discardLower a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Discard.bum" ;
+    ebcov:rodinElement "discardLower" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:action "phase ≔ discardedAttempt" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting, then phase ≔ discardedAttempt. A blocked begin is ignored, is not queued, and raises no begin or end for dependents."@en ;
+    rdfs:label "discard discardLower"@en .
+
+smil:EventB-discard-discardLower-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Discard_flag.bum" ;
+    ebcov:rodinElement "discardLower" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:guard "cause=viaLower" ;
+    ebcov:action "phase ≔ discardedAttempt" ;
+    ebcov:action "discardedNote ≔ TRUE" ;
+    ebcov:refines "discardLower" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting and cause=viaLower, then phase ≔ discardedAttempt and discardedNote ≔ TRUE. lower never prevents the new element from beginning."@en ;
+    rdfs:label "discard discardLower refinement"@en .
+
+smil:EventB-discard-discardPeer-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Discard_flag.bum" ;
+    ebcov:rodinElement "discardPeer" ;
+    ebcov:guard "phase=attempting" ;
+    ebcov:guard "cause=viaPeer" ;
+    ebcov:action "phase ≔ discardedAttempt" ;
+    ebcov:action "discardedNote ≔ TRUE" ;
+    ebcov:refines "discardLower" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=attempting and cause=viaPeer, then phase ≔ discardedAttempt and discardedNote ≔ TRUE. peers never ignores the new begin and does not queue it."@en ;
+    rdfs:label "discard discardPeer refinement"@en .
+
+smil:EventB-discard-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "Discard_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=discardedAttempt exactly when discardedNote is TRUE."@en ;
+    rdfs:label "discard gluing invariant"@en .
+
+smil:EventB-discard-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Discard_flag.bum" ;
+    ebcov:rodinElement "discardedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: discardedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "discard flag"@en .
+
+smil:EventB-display-disable-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DisplayDisableCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is paused or disabled."@en ;
+    rdfs:label "display-disable phase"@en .
+
+smil:EventB-display-disable-displayDisable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayDisable.bum" ;
+    ebcov:rodinElement "displayDisable" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ disabled" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ disabled. pauseDisplay disable keeps the paused visual media displayed and disabled, and it does not respond to mouse events."@en ;
+    rdfs:label "display-disable displayDisable"@en .
+
+smil:EventB-display-disable-displayDisable-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayDisable_flag.bum" ;
+    ebcov:rodinElement "displayDisable" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ disabled" ;
+    ebcov:action "disabledNote ≔ TRUE" ;
+    ebcov:refines "displayDisable" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ disabled and disabledNote ≔ TRUE. pauseDisplay disable keeps the paused visual media displayed and disabled, and it does not respond to mouse events."@en ;
+    rdfs:label "display-disable displayDisable refinement"@en .
+
+smil:EventB-display-disable-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayDisable_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=disabled exactly when disabledNote is TRUE."@en ;
+    rdfs:label "display-disable gluing invariant"@en .
+
+smil:EventB-display-disable-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisplayDisable_flag.bum" ;
+    ebcov:rodinElement "disabledNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: disabledNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "display-disable flag"@en .
+
+smil:EventB-display-hide-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DisplayHideCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is paused or hidden."@en ;
+    rdfs:label "display-hide phase"@en .
+
+smil:EventB-display-hide-displayHide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayHide.bum" ;
+    ebcov:rodinElement "displayHide" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ hidden" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ hidden. pauseDisplay hide removes the effect of the element, including its rendering, while it is paused."@en ;
+    rdfs:label "display-hide displayHide"@en .
+
+smil:EventB-display-hide-displayHide-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayHide_flag.bum" ;
+    ebcov:rodinElement "displayHide" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ hidden" ;
+    ebcov:action "hiddenNote ≔ TRUE" ;
+    ebcov:refines "displayHide" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ hidden and hiddenNote ≔ TRUE. pauseDisplay hide removes the effect of the element, including its rendering, while it is paused."@en ;
+    rdfs:label "display-hide displayHide refinement"@en .
+
+smil:EventB-display-hide-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayHide_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=hidden exactly when hiddenNote is TRUE."@en ;
+    rdfs:label "display-hide gluing invariant"@en .
+
+smil:EventB-display-hide-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisplayHide_flag.bum" ;
+    ebcov:rodinElement "hiddenNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: hiddenNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "display-hide flag"@en .
+
+smil:EventB-display-show-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DisplayShowCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is paused or visible."@en ;
+    rdfs:label "display-show phase"@en .
+
+smil:EventB-display-show-displayShow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayShow.bum" ;
+    ebcov:rodinElement "displayShow" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ visible" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ visible. pauseDisplay show keeps the effect of the paused element, including its rendering. That is the default."@en ;
+    rdfs:label "display-show displayShow"@en .
+
+smil:EventB-display-show-displayShow-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayShow_flag.bum" ;
+    ebcov:rodinElement "displayShow" ;
+    ebcov:guard "phase=paused" ;
+    ebcov:action "phase ≔ visible" ;
+    ebcov:action "shownNote ≔ TRUE" ;
+    ebcov:refines "displayShow" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=paused, then phase ≔ visible and shownNote ≔ TRUE. pauseDisplay show keeps the effect of the paused element, including its rendering. That is the default."@en ;
+    rdfs:label "display-show displayShow refinement"@en .
+
+smil:EventB-display-show-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rodinComponent "DisplayShow_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Transition; claim: phase=visible exactly when shownNote is TRUE."@en ;
+    rdfs:label "display-show gluing invariant"@en .
+
+smil:EventB-display-show-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DisplayShow_flag.bum" ;
+    ebcov:rodinElement "shownNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: shownNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "display-show flag"@en .
+
+smil:EventB-apply-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ApplyCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is underlying or effect."@en ;
+    rdfs:label "apply phase"@en .
+
+smil:EventB-apply-applyEffect a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Apply.bum" ;
+    ebcov:rodinElement "applyEffect" ;
+    ebcov:guard "phase=underlying" ;
+    ebcov:action "phase ≔ effect" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=underlying, then phase ≔ effect. While the animation runs, the presentation value is the animation effect rather than the underlying value alone."@en ;
+    rdfs:label "apply applyEffect"@en .
+
+smil:EventB-apply-applyEffect-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Apply_flag.bum" ;
+    ebcov:rodinElement "applyEffect" ;
+    ebcov:guard "phase=underlying" ;
+    ebcov:guard "cause=viaReplace" ;
+    ebcov:action "phase ≔ effect" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:refines "applyEffect" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=underlying and cause=viaReplace, then phase ≔ effect and applied ≔ TRUE. A non-additive run presents the animation contribution in place of the underlying value."@en ;
+    rdfs:label "apply applyEffect refinement"@en .
+
+smil:EventB-apply-applyAdditive-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Apply_flag.bum" ;
+    ebcov:rodinElement "applyAdditive" ;
+    ebcov:guard "phase=underlying" ;
+    ebcov:guard "cause=viaAdditive" ;
+    ebcov:action "phase ≔ effect" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:refines "applyEffect" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=underlying and cause=viaAdditive, then phase ≔ effect and applied ≔ TRUE. An additive run presents the underlying value combined with the animation contribution."@en ;
+    rdfs:label "apply applyAdditive refinement"@en .
+
+smil:EventB-apply-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Apply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=effect exactly when applied is TRUE."@en ;
+    rdfs:label "apply gluing invariant"@en .
+
+smil:EventB-apply-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Apply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: applied records the after-state. It is not a second situation class."@en ;
+    rdfs:label "apply flag"@en .
+
+smil:EventB-drop-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DropCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is effect or underlying."@en ;
+    rdfs:label "drop phase"@en .
+
+smil:EventB-drop-dropEffect a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Drop.bum" ;
+    ebcov:rodinElement "dropEffect" ;
+    ebcov:guard "phase=effect" ;
+    ebcov:action "phase ≔ underlying" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=effect, then phase ≔ underlying. By default, when an animation ends, its effect is no longer applied and the presentation returns to the underlying value."@en ;
+    rdfs:label "drop dropEffect"@en .
+
+smil:EventB-drop-dropEffect-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Drop_flag.bum" ;
+    ebcov:rodinElement "dropEffect" ;
+    ebcov:guard "phase=effect" ;
+    ebcov:action "phase ≔ underlying" ;
+    ebcov:action "dropped ≔ TRUE" ;
+    ebcov:refines "dropEffect" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=effect, then phase ≔ underlying and dropped ≔ TRUE. By default, when an animation ends, its effect is no longer applied and the presentation returns to the underlying value."@en ;
+    rdfs:label "drop dropEffect refinement"@en .
+
+smil:EventB-drop-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Drop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=underlying exactly when dropped is TRUE."@en ;
+    rdfs:label "drop gluing invariant"@en .
+
+smil:EventB-drop-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Drop_flag.bum" ;
+    ebcov:rodinElement "dropped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: dropped records the after-state. It is not a second situation class."@en ;
+    rdfs:label "drop flag"@en .
+
+smil:EventB-hold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HoldCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is effect or held."@en ;
+    rdfs:label "hold phase"@en .
+
+smil:EventB-hold-holdEffect a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Hold.bum" ;
+    ebcov:rodinElement "holdEffect" ;
+    ebcov:guard "phase=effect" ;
+    ebcov:action "phase ≔ held" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=effect, then phase ≔ held. When fill is freeze, the animation remains frozen on its last value after the active duration."@en ;
+    rdfs:label "hold holdEffect"@en .
+
+smil:EventB-hold-holdEffect-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Hold_flag.bum" ;
+    ebcov:rodinElement "holdEffect" ;
+    ebcov:guard "phase=effect" ;
+    ebcov:action "phase ≔ held" ;
+    ebcov:action "heldNote ≔ TRUE" ;
+    ebcov:refines "holdEffect" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=effect, then phase ≔ held and heldNote ≔ TRUE. When fill is freeze, the animation remains frozen on its last value after the active duration."@en ;
+    rdfs:label "hold holdEffect refinement"@en .
+
+smil:EventB-hold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Hold_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=held exactly when heldNote is TRUE."@en ;
+    rdfs:label "hold gluing invariant"@en .
+
+smil:EventB-hold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Hold_flag.bum" ;
+    ebcov:rodinElement "heldNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: heldNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "hold flag"@en .
+
+smil:EventB-anim-restart-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AnimRestartCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is retained or discardedPrior."@en ;
+    rdfs:label "anim-restart phase"@en .
+
+smil:EventB-anim-restart-discardPrior a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "AnimRestart.bum" ;
+    ebcov:rodinElement "discardPrior" ;
+    ebcov:guard "phase=retained" ;
+    ebcov:action "phase ≔ discardedPrior" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=retained, then phase ≔ discardedPrior. When an animation restarts, the earlier effect is no longer applied and accumulation starts again from the first iteration of the new active duration."@en ;
+    rdfs:label "anim-restart discardPrior"@en .
+
+smil:EventB-anim-restart-discardPrior-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "AnimRestart_flag.bum" ;
+    ebcov:rodinElement "discardPrior" ;
+    ebcov:guard "phase=retained" ;
+    ebcov:action "phase ≔ discardedPrior" ;
+    ebcov:action "discardedPriorNote ≔ TRUE" ;
+    ebcov:refines "discardPrior" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=retained, then phase ≔ discardedPrior and discardedPriorNote ≔ TRUE. When an animation restarts, the earlier effect is no longer applied and accumulation starts again from the first iteration of the new active duration."@en ;
+    rdfs:label "anim-restart discardPrior refinement"@en .
+
+smil:EventB-anim-restart-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "AnimRestart_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=discardedPrior exactly when discardedPriorNote is TRUE."@en ;
+    rdfs:label "anim-restart gluing invariant"@en .
+
+smil:EventB-anim-restart-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AnimRestart_flag.bum" ;
+    ebcov:rodinElement "discardedPriorNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: discardedPriorNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "anim-restart flag"@en .
+
+smil:EventB-override-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OverrideCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is lower or higher."@en ;
+    rdfs:label "override phase"@en .
+
+smil:EventB-override-overrideLower a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Override.bum" ;
+    ebcov:rodinElement "overrideLower" ;
+    ebcov:guard "phase=lower" ;
+    ebcov:action "phase ≔ higher" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=lower, then phase ≔ higher. When two animations of one attribute overlap, the higher-priority animation overrides the lower one."@en ;
+    rdfs:label "override overrideLower"@en .
+
+smil:EventB-override-overrideLower-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Override_flag.bum" ;
+    ebcov:rodinElement "overrideLower" ;
+    ebcov:guard "phase=lower" ;
+    ebcov:action "phase ≔ higher" ;
+    ebcov:action "overridden ≔ TRUE" ;
+    ebcov:refines "overrideLower" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=lower, then phase ≔ higher and overridden ≔ TRUE. When two animations of one attribute overlap, the higher-priority animation overrides the lower one."@en ;
+    rdfs:label "override overrideLower refinement"@en .
+
+smil:EventB-override-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rodinComponent "Override_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Transition; claim: phase=higher exactly when overridden is TRUE."@en ;
+    rdfs:label "override gluing invariant"@en .
+
+smil:EventB-override-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Override_flag.bum" ;
+    ebcov:rodinElement "overridden" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: overridden records the after-state. It is not a second situation class."@en ;
+    rdfs:label "override flag"@en .
+
+smil:EventB-trans-start-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TransStartCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is idle or background."@en ;
+    rdfs:label "trans-start phase"@en .
+
+smil:EventB-trans-start-startTransition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransStart.bum" ;
+    ebcov:rodinElement "startTransition" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ background" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=idle, then phase ≔ background. At progress 0 the transition filter output is entirely the background."@en ;
+    rdfs:label "trans-start startTransition"@en .
+
+smil:EventB-trans-start-startTransition-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransStart_flag.bum" ;
+    ebcov:rodinElement "startTransition" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase ≔ background" ;
+    ebcov:action "startedFilter ≔ TRUE" ;
+    ebcov:refines "startTransition" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=idle, then phase ≔ background and startedFilter ≔ TRUE. At progress 0 the transition filter output is entirely the background."@en ;
+    rdfs:label "trans-start startTransition refinement"@en .
+
+smil:EventB-trans-start-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransStart_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=background exactly when startedFilter is TRUE."@en ;
+    rdfs:label "trans-start gluing invariant"@en .
+
+smil:EventB-trans-start-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransStart_flag.bum" ;
+    ebcov:rodinElement "startedFilter" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: startedFilter records the after-state. It is not a second situation class."@en ;
+    rdfs:label "trans-start flag"@en .
+
+smil:EventB-trans-finish-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TransFinishCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is background or destination."@en ;
+    rdfs:label "trans-finish phase"@en .
+
+smil:EventB-trans-finish-finishTransition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransFinish.bum" ;
+    ebcov:rodinElement "finishTransition" ;
+    ebcov:guard "phase=background" ;
+    ebcov:action "phase ≔ destination" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=background, then phase ≔ destination. At progress 1 the transition filter output is entirely the destination media."@en ;
+    rdfs:label "trans-finish finishTransition"@en .
+
+smil:EventB-trans-finish-finishTransition-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransFinish_flag.bum" ;
+    ebcov:rodinElement "finishTransition" ;
+    ebcov:guard "phase=background" ;
+    ebcov:action "phase ≔ destination" ;
+    ebcov:action "finishedFilter ≔ TRUE" ;
+    ebcov:refines "finishTransition" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=background, then phase ≔ destination and finishedFilter ≔ TRUE. At progress 1 the transition filter output is entirely the destination media."@en ;
+    rdfs:label "trans-finish finishTransition refinement"@en .
+
+smil:EventB-trans-finish-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rodinComponent "TransFinish_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Transition; claim: phase=destination exactly when finishedFilter is TRUE."@en ;
+    rdfs:label "trans-finish gluing invariant"@en .
+
+smil:EventB-trans-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TransFinish_flag.bum" ;
+    ebcov:rodinElement "finishedFilter" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: finishedFilter records the after-state. It is not a second situation class."@en ;
+    rdfs:label "trans-finish flag"@en .
+
+smil:EventB-speed-forward-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SpeedForwardCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is nominal or forward."@en ;
+    rdfs:label "speed-forward phase"@en .
+
+smil:EventB-speed-forward-applyForward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedForward.bum" ;
+    ebcov:rodinElement "applyForward" ;
+    ebcov:guard "phase=nominal" ;
+    ebcov:action "phase ≔ forward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=nominal, then phase ≔ forward. A positive speed scales element progress forward relative to the parent. A speed of 0 is ignored and does not enable this step."@en ;
+    rdfs:label "speed-forward applyForward"@en .
+
+smil:EventB-speed-forward-applyForward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedForward_flag.bum" ;
+    ebcov:rodinElement "applyForward" ;
+    ebcov:guard "phase=nominal" ;
+    ebcov:action "phase ≔ forward" ;
+    ebcov:action "spedForward ≔ TRUE" ;
+    ebcov:refines "applyForward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=nominal, then phase ≔ forward and spedForward ≔ TRUE. A positive speed scales element progress forward relative to the parent. A speed of 0 is ignored and does not enable this step."@en ;
+    rdfs:label "speed-forward applyForward refinement"@en .
+
+smil:EventB-speed-forward-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedForward_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=forward exactly when spedForward is TRUE."@en ;
+    rdfs:label "speed-forward gluing invariant"@en .
+
+smil:EventB-speed-forward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpeedForward_flag.bum" ;
+    ebcov:rodinElement "spedForward" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: spedForward records the after-state. It is not a second situation class."@en ;
+    rdfs:label "speed-forward flag"@en .
+
+smil:EventB-speed-backward-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SpeedBackwardCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is nominal or backward."@en ;
+    rdfs:label "speed-backward phase"@en .
+
+smil:EventB-speed-backward-applyBackward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedBackward.bum" ;
+    ebcov:rodinElement "applyBackward" ;
+    ebcov:guard "phase=nominal" ;
+    ebcov:action "phase ≔ backward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=nominal, then phase ≔ backward. A negative speed plays the element backwards when the simple and active durations are resolved and are not indefinite. A speed of 0 does not enable this step."@en ;
+    rdfs:label "speed-backward applyBackward"@en .
+
+smil:EventB-speed-backward-applyBackward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedBackward_flag.bum" ;
+    ebcov:rodinElement "applyBackward" ;
+    ebcov:guard "phase=nominal" ;
+    ebcov:action "phase ≔ backward" ;
+    ebcov:action "spedBackward ≔ TRUE" ;
+    ebcov:refines "applyBackward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=nominal, then phase ≔ backward and spedBackward ≔ TRUE. A negative speed plays the element backwards when the simple and active durations are resolved and are not indefinite. A speed of 0 does not enable this step."@en ;
+    rdfs:label "speed-backward applyBackward refinement"@en .
+
+smil:EventB-speed-backward-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedBackward_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=backward exactly when spedBackward is TRUE."@en ;
+    rdfs:label "speed-backward gluing invariant"@en .
+
+smil:EventB-speed-backward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpeedBackward_flag.bum" ;
+    ebcov:rodinElement "spedBackward" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: spedBackward records the after-state. It is not a second situation class."@en ;
+    rdfs:label "speed-backward flag"@en .
+
+smil:EventB-speed-abort-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SpeedAbortCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is open or empty."@en ;
+    rdfs:label "speed-abort phase"@en .
+
+smil:EventB-speed-abort-abortBackward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedAbort.bum" ;
+    ebcov:rodinElement "abortBackward" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ empty" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=open, then phase ≔ empty. If the cascaded speed is negative and the duration is unresolved or indefinite, the element begins and immediately ends, as though its active duration were 0."@en ;
+    rdfs:label "speed-abort abortBackward"@en .
+
+smil:EventB-speed-abort-abortBackward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedAbort_flag.bum" ;
+    ebcov:rodinElement "abortBackward" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ empty" ;
+    ebcov:action "aborted ≔ TRUE" ;
+    ebcov:refines "abortBackward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=open, then phase ≔ empty and aborted ≔ TRUE. If the cascaded speed is negative and the duration is unresolved or indefinite, the element begins and immediately ends, as though its active duration were 0."@en ;
+    rdfs:label "speed-abort abortBackward refinement"@en .
+
+smil:EventB-speed-abort-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "SpeedAbort_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=empty exactly when aborted is TRUE."@en ;
+    rdfs:label "speed-abort gluing invariant"@en .
+
+smil:EventB-speed-abort-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SpeedAbort_flag.bum" ;
+    ebcov:rodinElement "aborted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: aborted records the after-state. It is not a second situation class."@en ;
+    rdfs:label "speed-abort flag"@en .
+
+smil:EventB-auto-reverse-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AutoReverseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is forward or returnLeg."@en ;
+    rdfs:label "auto-reverse phase"@en .
+
+smil:EventB-auto-reverse-playReturn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "AutoReverse.bum" ;
+    ebcov:rodinElement "playReturn" ;
+    ebcov:guard "phase=forward" ;
+    ebcov:action "phase ≔ returnLeg" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=forward, then phase ≔ returnLeg. autoReverse plays the simple duration forward and then backward, and it does not start the backward leg until that duration is resolved and has completed."@en ;
+    rdfs:label "auto-reverse playReturn"@en .
+
+smil:EventB-auto-reverse-playReturn-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "AutoReverse_flag.bum" ;
+    ebcov:rodinElement "playReturn" ;
+    ebcov:guard "phase=forward" ;
+    ebcov:action "phase ≔ returnLeg" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:refines "playReturn" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=forward, then phase ≔ returnLeg and reversed ≔ TRUE. autoReverse plays the simple duration forward and then backward, and it does not start the backward leg until that duration is resolved and has completed."@en ;
+    rdfs:label "auto-reverse playReturn refinement"@en .
+
+smil:EventB-auto-reverse-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rodinComponent "AutoReverse_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Transition; claim: phase=returnLeg exactly when reversed is TRUE."@en ;
+    rdfs:label "auto-reverse gluing invariant"@en .
+
+smil:EventB-auto-reverse-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AutoReverse_flag.bum" ;
+    ebcov:rodinElement "reversed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reversed records the after-state. It is not a second situation class."@en ;
+    rdfs:label "auto-reverse flag"@en .
+
+smil:EventB-traverse-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TraverseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is armed or traversed."@en ;
+    rdfs:label "traverse phase"@en .
+
+smil:EventB-traverse-traverseLink a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "Traverse.bum" ;
+    ebcov:rodinElement "traverseLink" ;
+    ebcov:guard "phase=armed" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=armed, then phase ≔ traversed. Traversal occurs when one triggering condition is met while the anchor is active."@en ;
+    rdfs:label "traverse traverseLink"@en .
+
+smil:EventB-traverse-traverseLink-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "Traverse_flag.bum" ;
+    ebcov:rodinElement "traverseLink" ;
+    ebcov:guard "phase=armed" ;
+    ebcov:guard "cause=viaTrigger" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedNote ≔ TRUE" ;
+    ebcov:refines "traverseLink" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=armed and cause=viaTrigger, then phase ≔ traversed and traversedNote ≔ TRUE. Any one of the specified triggers activates the traversal. The triggers are combined by disjunction."@en ;
+    rdfs:label "traverse traverseLink refinement"@en .
+
+smil:EventB-traverse-traverseOnLoad-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "Traverse_flag.bum" ;
+    ebcov:rodinElement "traverseOnLoad" ;
+    ebcov:guard "phase=armed" ;
+    ebcov:guard "cause=viaOnLoad" ;
+    ebcov:action "phase ≔ traversed" ;
+    ebcov:action "traversedNote ≔ TRUE" ;
+    ebcov:refines "traverseLink" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=armed and cause=viaOnLoad, then phase ≔ traversed and traversedNote ≔ TRUE. actuate onLoad traverses the link when the linking element becomes active."@en ;
+    rdfs:label "traverse traverseOnLoad refinement"@en .
+
+smil:EventB-traverse-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "Traverse_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=traversed exactly when traversedNote is TRUE."@en ;
+    rdfs:label "traverse gluing invariant"@en .
+
+smil:EventB-traverse-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Traverse_flag.bum" ;
+    ebcov:rodinElement "traversedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: traversedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "traverse flag"@en .
+
+smil:EventB-source-play-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SourcePlayCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or sourcePlaying."@en ;
+    rdfs:label "source-play phase"@en .
+
+smil:EventB-source-play-keepSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePlay.bum" ;
+    ebcov:rodinElement "keepSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourcePlaying" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourcePlaying. sourcePlaystate play keeps the presentation that contains the link playing when the link is traversed."@en ;
+    rdfs:label "source-play keepSource"@en .
+
+smil:EventB-source-play-keepSource-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePlay_flag.bum" ;
+    ebcov:rodinElement "keepSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourcePlaying" ;
+    ebcov:action "sourcePlayingNote ≔ TRUE" ;
+    ebcov:refines "keepSource" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourcePlaying and sourcePlayingNote ≔ TRUE. sourcePlaystate play keeps the presentation that contains the link playing when the link is traversed."@en ;
+    rdfs:label "source-play keepSource refinement"@en .
+
+smil:EventB-source-play-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePlay_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourcePlaying exactly when sourcePlayingNote is TRUE."@en ;
+    rdfs:label "source-play gluing invariant"@en .
+
+smil:EventB-source-play-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SourcePlay_flag.bum" ;
+    ebcov:rodinElement "sourcePlayingNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: sourcePlayingNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "source-play flag"@en .
+
+smil:EventB-source-pause-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SourcePauseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or sourcePaused."@en ;
+    rdfs:label "source-pause phase"@en .
+
+smil:EventB-source-pause-pauseSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePause.bum" ;
+    ebcov:rodinElement "pauseSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourcePaused" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourcePaused. sourcePlaystate pause pauses the presentation that contains the link when the link is traversed."@en ;
+    rdfs:label "source-pause pauseSource"@en .
+
+smil:EventB-source-pause-pauseSource-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePause_flag.bum" ;
+    ebcov:rodinElement "pauseSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourcePaused" ;
+    ebcov:action "sourcePausedNote ≔ TRUE" ;
+    ebcov:refines "pauseSource" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourcePaused and sourcePausedNote ≔ TRUE. sourcePlaystate pause pauses the presentation that contains the link when the link is traversed."@en ;
+    rdfs:label "source-pause pauseSource refinement"@en .
+
+smil:EventB-source-pause-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourcePause_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourcePaused exactly when sourcePausedNote is TRUE."@en ;
+    rdfs:label "source-pause gluing invariant"@en .
+
+smil:EventB-source-pause-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SourcePause_flag.bum" ;
+    ebcov:rodinElement "sourcePausedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: sourcePausedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "source-pause flag"@en .
+
+smil:EventB-source-stop-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SourceStopCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or sourceReset."@en ;
+    rdfs:label "source-stop phase"@en .
+
+smil:EventB-source-stop-stopSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceStop.bum" ;
+    ebcov:rodinElement "stopSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourceReset" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourceReset. sourcePlaystate stop resets the presentation that contains the link to its beginning. The destination ending does not restart it."@en ;
+    rdfs:label "source-stop stopSource"@en .
+
+smil:EventB-source-stop-stopSource-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceStop_flag.bum" ;
+    ebcov:rodinElement "stopSource" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ sourceReset" ;
+    ebcov:action "sourceResetNote ≔ TRUE" ;
+    ebcov:refines "stopSource" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ sourceReset and sourceResetNote ≔ TRUE. sourcePlaystate stop resets the presentation that contains the link to its beginning. The destination ending does not restart it."@en ;
+    rdfs:label "source-stop stopSource refinement"@en .
+
+smil:EventB-source-stop-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourceReset exactly when sourceResetNote is TRUE."@en ;
+    rdfs:label "source-stop gluing invariant"@en .
+
+smil:EventB-source-stop-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SourceStop_flag.bum" ;
+    ebcov:rodinElement "sourceResetNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: sourceResetNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "source-stop flag"@en .
+
+smil:EventB-source-resume-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SourceResumeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is sourcePaused or sourceResumed."@en ;
+    rdfs:label "source-resume phase"@en .
+
+smil:EventB-source-resume-resumeSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceResume.bum" ;
+    ebcov:rodinElement "resumeSource" ;
+    ebcov:guard "phase=sourcePaused" ;
+    ebcov:action "phase ≔ sourceResumed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourcePaused, then phase ≔ sourceResumed. After sourcePlaystate pause, the originating presentation resumes when the destination resource completes."@en ;
+    rdfs:label "source-resume resumeSource"@en .
+
+smil:EventB-source-resume-resumeSource-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceResume_flag.bum" ;
+    ebcov:rodinElement "resumeSource" ;
+    ebcov:guard "phase=sourcePaused" ;
+    ebcov:action "phase ≔ sourceResumed" ;
+    ebcov:action "sourceResumedNote ≔ TRUE" ;
+    ebcov:refines "resumeSource" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourcePaused, then phase ≔ sourceResumed and sourceResumedNote ≔ TRUE. After sourcePlaystate pause, the originating presentation resumes when the destination resource completes."@en ;
+    rdfs:label "source-resume resumeSource refinement"@en .
+
+smil:EventB-source-resume-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "SourceResume_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=sourceResumed exactly when sourceResumedNote is TRUE."@en ;
+    rdfs:label "source-resume gluing invariant"@en .
+
+smil:EventB-source-resume-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SourceResume_flag.bum" ;
+    ebcov:rodinElement "sourceResumedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: sourceResumedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "source-resume flag"@en .
+
+smil:EventB-dest-play-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DestPlayCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or destinationPlaying."@en ;
+    rdfs:label "dest-play phase"@en .
+
+smil:EventB-dest-play-playDestination a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPlay.bum" ;
+    ebcov:rodinElement "playDestination" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ destinationPlaying" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ destinationPlaying. destinationPlaystate play plays the destination when the link is traversed. That is the default."@en ;
+    rdfs:label "dest-play playDestination"@en .
+
+smil:EventB-dest-play-playDestination-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPlay_flag.bum" ;
+    ebcov:rodinElement "playDestination" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ destinationPlaying" ;
+    ebcov:action "destPlayingNote ≔ TRUE" ;
+    ebcov:refines "playDestination" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ destinationPlaying and destPlayingNote ≔ TRUE. destinationPlaystate play plays the destination when the link is traversed. That is the default."@en ;
+    rdfs:label "dest-play playDestination refinement"@en .
+
+smil:EventB-dest-play-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPlay_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=destinationPlaying exactly when destPlayingNote is TRUE."@en ;
+    rdfs:label "dest-play gluing invariant"@en .
+
+smil:EventB-dest-play-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DestPlay_flag.bum" ;
+    ebcov:rodinElement "destPlayingNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: destPlayingNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "dest-play flag"@en .
+
+smil:EventB-dest-pause-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DestPauseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or destinationPaused."@en ;
+    rdfs:label "dest-pause phase"@en .
+
+smil:EventB-dest-pause-pauseDestination a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPause.bum" ;
+    ebcov:rodinElement "pauseDestination" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ destinationPaused" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ destinationPaused. destinationPlaystate pause displays the destination paused at the point given by the link reference."@en ;
+    rdfs:label "dest-pause pauseDestination"@en .
+
+smil:EventB-dest-pause-pauseDestination-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPause_flag.bum" ;
+    ebcov:rodinElement "pauseDestination" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ destinationPaused" ;
+    ebcov:action "destPausedNote ≔ TRUE" ;
+    ebcov:refines "pauseDestination" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ destinationPaused and destPausedNote ≔ TRUE. destinationPlaystate pause displays the destination paused at the point given by the link reference."@en ;
+    rdfs:label "dest-pause pauseDestination refinement"@en .
+
+smil:EventB-dest-pause-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "DestPause_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=destinationPaused exactly when destPausedNote is TRUE."@en ;
+    rdfs:label "dest-pause gluing invariant"@en .
+
+smil:EventB-dest-pause-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DestPause_flag.bum" ;
+    ebcov:rodinElement "destPausedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: destPausedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "dest-pause flag"@en .
+
+smil:EventB-show-new-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ShowNewCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or newContext."@en ;
+    rdfs:label "show-new phase"@en .
+
+smil:EventB-show-new-openContext a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowNew.bum" ;
+    ebcov:rodinElement "openContext" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ newContext" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ newContext. show new starts the destination in a new context and does not affect the source. Audio in both may play together."@en ;
+    rdfs:label "show-new openContext"@en .
+
+smil:EventB-show-new-openContext-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "openContext" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ newContext" ;
+    ebcov:action "openedNote ≔ TRUE" ;
+    ebcov:refines "openContext" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ newContext and openedNote ≔ TRUE. show new starts the destination in a new context and does not affect the source. Audio in both may play together."@en ;
+    rdfs:label "show-new openContext refinement"@en .
+
+smil:EventB-show-new-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=newContext exactly when openedNote is TRUE."@en ;
+    rdfs:label "show-new gluing invariant"@en .
+
+smil:EventB-show-new-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowNew_flag.bum" ;
+    ebcov:rodinElement "openedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: openedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "show-new flag"@en .
+
+smil:EventB-show-replace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ShowReplaceCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or replaced."@en ;
+    rdfs:label "show-replace phase"@en .
+
+smil:EventB-show-replace-replacePresentation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowReplace.bum" ;
+    ebcov:rodinElement "replacePresentation" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ replaced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ replaced. show replace pauses the current presentation and replaces it with the destination."@en ;
+    rdfs:label "show-replace replacePresentation"@en .
+
+smil:EventB-show-replace-replacePresentation-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "replacePresentation" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ replaced" ;
+    ebcov:action "replacedNote ≔ TRUE" ;
+    ebcov:refines "replacePresentation" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=pending, then phase ≔ replaced and replacedNote ≔ TRUE. show replace pauses the current presentation and replaces it with the destination."@en ;
+    rdfs:label "show-replace replacePresentation refinement"@en .
+
+smil:EventB-show-replace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Traversal> ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: none; class: Transition; claim: phase=replaced exactly when replacedNote is TRUE."@en ;
+    rdfs:label "show-replace gluing invariant"@en .
+
+smil:EventB-show-replace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.6" ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ShowReplace_flag.bum" ;
+    ebcov:rodinElement "replacedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: replacedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "show-replace flag"@en .
+
+smil:EventB-expr-admit-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExprAdmitCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or admitted."@en ;
+    rdfs:label "expr-admit phase"@en .
+
+smil:EventB-expr-admit-admitExpr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprAdmit.bum" ;
+    ebcov:rodinElement "admitExpr" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ admitted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=pending, then phase ≔ admitted. expr is evaluated each time the element becomes active. True, or any error including a missing expression engine, leaves the element in force. An expression that cannot be resolved to a boolean is ignored."@en ;
+    rdfs:label "expr-admit admitExpr"@en .
+
+smil:EventB-expr-admit-admitExpr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprAdmit_flag.bum" ;
+    ebcov:rodinElement "admitExpr" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "cause=viaTrue" ;
+    ebcov:action "phase ≔ admitted" ;
+    ebcov:action "admittedNote ≔ TRUE" ;
+    ebcov:refines "admitExpr" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=pending and cause=viaTrue, then phase ≔ admitted and admittedNote ≔ TRUE. A true result treats the element normally."@en ;
+    rdfs:label "expr-admit admitExpr refinement"@en .
+
+smil:EventB-expr-admit-admitOnError-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprAdmit_flag.bum" ;
+    ebcov:rodinElement "admitOnError" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "cause=viaError" ;
+    ebcov:action "phase ≔ admitted" ;
+    ebcov:action "admittedNote ≔ TRUE" ;
+    ebcov:refines "admitExpr" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=pending and cause=viaError, then phase ≔ admitted and admittedNote ≔ TRUE. A syntax error, a type error, or an unavailable expression engine treats the element normally."@en ;
+    rdfs:label "expr-admit admitOnError refinement"@en .
+
+smil:EventB-expr-admit-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprAdmit_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=admitted exactly when admittedNote is TRUE."@en ;
+    rdfs:label "expr-admit gluing invariant"@en .
+
+smil:EventB-expr-admit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExprAdmit_flag.bum" ;
+    ebcov:rodinElement "admittedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: admittedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "expr-admit flag"@en .
+
+smil:EventB-expr-reject-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExprRejectCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or rejected."@en ;
+    rdfs:label "expr-reject phase"@en .
+
+smil:EventB-expr-reject-rejectExpr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprReject.bum" ;
+    ebcov:rodinElement "rejectExpr" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=pending, then phase ≔ rejected. A false expr result ignores the element and its descendants."@en ;
+    rdfs:label "expr-reject rejectExpr"@en .
+
+smil:EventB-expr-reject-rejectExpr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprReject_flag.bum" ;
+    ebcov:rodinElement "rejectExpr" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "rejectedNote ≔ TRUE" ;
+    ebcov:refines "rejectExpr" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=pending, then phase ≔ rejected and rejectedNote ≔ TRUE. A false expr result ignores the element and its descendants."@en ;
+    rdfs:label "expr-reject rejectExpr refinement"@en .
+
+smil:EventB-expr-reject-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute> ;
+    ebcov:rodinComponent "ExprReject_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ExprAttribute; class: Transition; claim: phase=rejected exactly when rejectedNote is TRUE."@en ;
+    rdfs:label "expr-reject gluing invariant"@en .
+
+smil:EventB-expr-reject-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExprReject_flag.bum" ;
+    ebcov:rodinElement "rejectedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rejectedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "expr-reject flag"@en .
+
+smil:EventB-crawl-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CrawlCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is rest or crawling."@en ;
+    rdfs:label "crawl phase"@en .
+
+smil:EventB-crawl-crawlText a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Crawl.bum" ;
+    ebcov:rodinElement "crawlText" ;
+    ebcov:guard "phase=rest" ;
+    ebcov:action "phase ≔ crawling" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=rest, then phase ≔ crawling. textMode crawl moves the text as one line against the primary writing direction. The motion state has no gUFO class."@en ;
+    rdfs:label "crawl crawlText"@en .
+
+smil:EventB-crawl-crawlText-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Crawl_flag.bum" ;
+    ebcov:rodinElement "crawlText" ;
+    ebcov:guard "phase=rest" ;
+    ebcov:action "phase ≔ crawling" ;
+    ebcov:action "crawlingNote ≔ TRUE" ;
+    ebcov:refines "crawlText" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=rest, then phase ≔ crawling and crawlingNote ≔ TRUE. textMode crawl moves the text as one line against the primary writing direction. The motion state has no gUFO class."@en ;
+    rdfs:label "crawl crawlText refinement"@en .
+
+smil:EventB-crawl-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Crawl_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=crawling exactly when crawlingNote is TRUE."@en ;
+    rdfs:label "crawl gluing invariant"@en .
+
+smil:EventB-crawl-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Crawl_flag.bum" ;
+    ebcov:rodinElement "crawlingNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: crawlingNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "crawl flag"@en .
+
+smil:EventB-scroll-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ScrollCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is rest or scrolling."@en ;
+    rdfs:label "scroll phase"@en .
+
+smil:EventB-scroll-scrollText a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Scroll.bum" ;
+    ebcov:rodinElement "scrollText" ;
+    ebcov:guard "phase=rest" ;
+    ebcov:action "phase ≔ scrolling" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=rest, then phase ≔ scrolling. textMode scroll moves the text smoothly against the secondary writing direction. The motion state has no gUFO class."@en ;
+    rdfs:label "scroll scrollText"@en .
+
+smil:EventB-scroll-scrollText-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Scroll_flag.bum" ;
+    ebcov:rodinElement "scrollText" ;
+    ebcov:guard "phase=rest" ;
+    ebcov:action "phase ≔ scrolling" ;
+    ebcov:action "scrollingNote ≔ TRUE" ;
+    ebcov:refines "scrollText" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=rest, then phase ≔ scrolling and scrollingNote ≔ TRUE. textMode scroll moves the text smoothly against the secondary writing direction. The motion state has no gUFO class."@en ;
+    rdfs:label "scroll scrollText refinement"@en .
+
+smil:EventB-scroll-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Scroll_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=scrolling exactly when scrollingNote is TRUE."@en ;
+    rdfs:label "scroll gluing invariant"@en .
+
+smil:EventB-scroll-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Scroll_flag.bum" ;
+    ebcov:rodinElement "scrollingNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: scrollingNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "scroll flag"@en .
+
+smil:EventB-switch-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SwitchCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is open or chosen."@en ;
+    rdfs:label "switch phase"@en .
+
+smil:EventB-switch-selectFirst a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SwitchElement> ;
+    ebcov:rodinComponent "Switch.bum" ;
+    ebcov:rodinElement "selectFirst" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SwitchElement; class: Transition; claim: phase=open, then phase ≔ chosen. A switch chooses the first child that fulfills its conditions."@en ;
+    rdfs:label "switch selectFirst"@en .
+
+smil:EventB-switch-selectFirst-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SwitchElement> ;
+    ebcov:rodinComponent "Switch_flag.bum" ;
+    ebcov:rodinElement "selectFirst" ;
+    ebcov:guard "phase=open" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "chosenNote ≔ TRUE" ;
+    ebcov:refines "selectFirst" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SwitchElement; class: Transition; claim: phase=open, then phase ≔ chosen and chosenNote ≔ TRUE. A switch chooses the first child that fulfills its conditions."@en ;
+    rdfs:label "switch selectFirst refinement"@en .
+
+smil:EventB-switch-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SwitchElement> ;
+    ebcov:rodinComponent "Switch_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SwitchElement; class: Transition; claim: phase=chosen exactly when chosenNote is TRUE."@en ;
+    rdfs:label "switch gluing invariant"@en .
+
+smil:EventB-switch-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Switch_flag.bum" ;
+    ebcov:rodinElement "chosenNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: chosenNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "switch flag"@en .
+
+smil:EventB-test-ignore-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TestIgnoreCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or skipped."@en ;
+    rdfs:label "test-ignore phase"@en .
+
+smil:EventB-test-ignore-ignoreTest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TestIgnore.bum" ;
+    ebcov:rodinElement "ignoreTest" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, then phase ≔ skipped. When a system test attribute evaluates to false, the element that carries it is ignored. The test flag is machine state."@en ;
+    rdfs:label "test-ignore ignoreTest"@en .
+
+smil:EventB-test-ignore-ignoreTest-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TestIgnore_flag.bum" ;
+    ebcov:rodinElement "ignoreTest" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "skippedNote ≔ TRUE" ;
+    ebcov:refines "ignoreTest" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending, then phase ≔ skipped and skippedNote ≔ TRUE. When a system test attribute evaluates to false, the element that carries it is ignored. The test flag is machine state."@en ;
+    rdfs:label "test-ignore ignoreTest refinement"@en .
+
+smil:EventB-test-ignore-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TestIgnore_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=skipped exactly when skippedNote is TRUE."@en ;
+    rdfs:label "test-ignore gluing invariant"@en .
+
+smil:EventB-test-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TestIgnore_flag.bum" ;
+    ebcov:rodinElement "skippedNote" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: skippedNote records the after-state. It is not a second situation class."@en ;
+    rdfs:label "test-ignore flag"@en .
+
+smil:EventB-note-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Undetermined; claim: unresolved. The simple-duration table has several results, and which row applies depends on the attributes present."@en ;
+    rdfs:label "note 1"@en .
+
+smil:EventB-note-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:clauseNumber "5.4.5-active" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Undetermined; claim: unresolved. Active-duration arithmetic has many results for zero, nonzero, indefinite, and unresolved operands, so the procedure has no single after-state."@en ;
+    rdfs:label "note 2"@en .
+
+smil:EventB-note-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Undetermined; claim: unresolved. fill auto and fill default select among several behaviors and do not name one after-state."@en ;
+    rdfs:label "note 3"@en .
+
+smil:EventB-note-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimedElement> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimedElement; class: Undetermined; claim: unresolved. restart default takes its behavior from restartDefault and does not name one after-state."@en ;
+    rdfs:label "note 4"@en .
+
+smil:EventB-note-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Runtime synchronization lists several recovery strategies, including slipping, pausing, and seeking, and does not choose one."@en ;
+    rdfs:label "note 5"@en .
+
+smil:EventB-note-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PriorityClassElement; class: Undetermined; claim: unresolved. How a pauseDisplay disable element is rendered is implementation-defined. The disabled, non-interactive state is the display-disable machine."@en ;
+    rdfs:label "note 6"@en .
+
+smil:EventB-note-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A closed cycle may instead be rejected as a document failure. The edition also specifies ignoring the second notice, which is the cycle machine, and does not choose between them."@en ;
+    rdfs:label "note 7"@en .
+
+smil:EventB-note-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Converting a wall-clock value into element time is a numeric procedure with no single discrete after-state. Noting the wall-clock begin is the wallclock machine."@en ;
+    rdfs:label "note 8"@en .
+
+smil:EventB-note-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The timing IDL declares operations. Their effects that change phase are the begin and restart machines, and the interface text has no further after-state."@en ;
+    rdfs:label "note 9"@en .
+
+smil:EventB-note-10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:clauseNumber "12.4-function" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Undetermined; claim: unresolved. The effect function of a real time and an underlying value is not a single discrete assignment. The apply, drop, hold, and restart machines are the phase changes around that function."@en ;
+    rdfs:label "note 10"@en .
+
+smil:EventB-note-11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TransitionRun> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#TransitionRun; carrier: none; class: Undetermined; claim: unresolved. Progress between 0 and 1 blends background and destination continuously. The start and finish machines are the endpoints."@en ;
+    rdfs:label "note 11"@en .
+
+smil:EventB-note-12 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The transition taxonomy is a table of effect names, not one before-and-after step."@en ;
+    rdfs:label "note 12"@en .
+
+smil:EventB-note-13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#PlaybackSpeed; class: Undetermined; claim: unresolved. Filtered time, acceleration, and deceleration are integrals of a changing rate, not one discrete after-state. The speed and autoReverse machines are the direction changes."@en ;
+    rdfs:label "note 13"@en .
+
+smil:EventB-note-14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Crawl and scroll speeds are continuous rates. The crawl and scroll machines record only that motion has started."@en ;
+    rdfs:label "note 14"@en .
+
+smil:EventB-note-15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#ParallelContainer> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#ParallelContainer; class: Shape; claim: par children may play together. They are present together before and after, and the sentence names no value a step produces or replaces."@en ;
+    rdfs:label "note 15"@en .
+
+smil:EventB-note-16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#SequenceContainer; class: Shape; claim: The document order of seq children coexists. The advance machine is the step that moves the turn; the order itself names no replaced value."@en ;
+    rdfs:label "note 16"@en .
+
+smil:EventB-note-17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#TimeValue> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/smil#TimeValue; class: Classification; claim: A resolved time is definite exactly when it is not indefinite. The sentence has no before and no after."@en ;
+    rdfs:label "note 17"@en .
+
+smil:EventB-note-18 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationRun> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: none; class: Shape; claim: Overlapping animations are present together in the sandwich. The override machine is the step that replaces the lower contribution; the stack itself names no replaced value."@en ;
+    rdfs:label "note 18"@en .
+
+smil:EventB-note-19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "12.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#AnimationElement> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#AnimationRun; carrier: https://hiltonroscoe.com/ns/gufo/smil#AnimationElement; class: Classification; claim: The animation element and the animation run are different individuals. The disjointness stays in the OWL module."@en ;
+    rdfs:label "note 19"@en .
+
+smil:EventB-note-20 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Hyperlink> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Traversal; carrier: https://hiltonroscoe.com/ns/gufo/smil#Hyperlink; class: Classification; claim: The hyperlink and the anchor are different individuals, and the traversal is not the hyperlink. The disjointness stays in the OWL module."@en ;
+    rdfs:label "note 20"@en .
+
+smil:EventB-note-21 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/smil#Presentation> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/smil#Presentation; carrier: none; class: Classification; claim: The presentation is not the document, the element, or the player. The disjointness stays in the OWL module."@en ;
+    rdfs:label "note 21"@en .

@@ -1,0 +1,13 @@
+context SourcePauseCtx /* pending or sourcePaused. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+
+constants
+  pending
+  sourcePaused
+
+axioms
+  @phases partition(Phase,{pending},{sourcePaused}) /* The two phase constants. */
+
+end

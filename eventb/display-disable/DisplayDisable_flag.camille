@@ -1,0 +1,32 @@
+machine DisplayDisable_flag /* The same step, with a flag for the after-state. */
+
+refines DisplayDisable
+
+sees DisplayDisableCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  disabledNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag disabledNote∈BOOL /* The flag is Boolean. */
+  @glue phase=disabled⇔disabledNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ paused
+  @init_flag disabledNote ≔ FALSE
+  end
+
+  event displayDisable /* pauseDisplay disable keeps the paused visual media displayed and disabled, and it does not respond to mouse events. */
+  refines displayDisable
+  where
+  @grd_phase phase=paused
+  then
+  @act_phase phase ≔ disabled
+  @act_flag disabledNote ≔ TRUE
+  end
+
+end

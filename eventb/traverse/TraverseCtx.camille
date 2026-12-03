@@ -1,0 +1,17 @@
+context TraverseCtx /* armed or traversed. Machine state, not a gUFO class. */
+
+sets
+  Phase /* Before the step, or the after-state. */
+  Cause /* Which enabling condition is present. */
+
+constants
+  armed
+  traversed
+  viaTrigger
+  viaOnLoad
+
+axioms
+  @phases partition(Phase,{armed},{traversed}) /* The two phase constants. */
+  @causes partition(Cause,{viaTrigger},{viaOnLoad}) /* The enabling conditions. */
+
+end

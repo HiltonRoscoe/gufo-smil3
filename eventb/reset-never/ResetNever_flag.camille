@@ -1,0 +1,32 @@
+machine ResetNever_flag /* The same step, with a flag for the after-state. */
+
+refines ResetNever
+
+sees ResetNeverCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  reopenedNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag reopenedNote∈BOOL /* The flag is Boolean. */
+  @glue phase=reopened⇔reopenedNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ blocked
+  @init_flag reopenedNote ≔ FALSE
+  end
+
+  event resetNever /* restart never blocks another begin for the rest of the parent simple duration. A parent repeat or restart clears that block, and the element may begin again. */
+  refines resetNever
+  where
+  @grd_phase phase=blocked
+  then
+  @act_phase phase ≔ reopened
+  @act_flag reopenedNote ≔ TRUE
+  end
+
+end

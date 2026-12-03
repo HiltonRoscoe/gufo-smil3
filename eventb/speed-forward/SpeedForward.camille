@@ -1,0 +1,24 @@
+machine SpeedForward /* A positive speed scales element progress forward relative to the parent. A speed of 0 is ignored and does not enable this step. */
+
+sees SpeedForwardCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ nominal
+  end
+
+  event applyForward /* A positive speed scales element progress forward relative to the parent. A speed of 0 is ignored and does not enable this step. */
+  where
+  @grd_phase phase=nominal
+  then
+  @act_phase phase ≔ forward
+  end
+
+end

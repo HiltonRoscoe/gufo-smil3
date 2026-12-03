@@ -1,0 +1,24 @@
+machine Hold /* When fill is freeze, the animation remains frozen on its last value after the active duration. */
+
+sees HoldCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ effect
+  end
+
+  event holdEffect /* When fill is freeze, the animation remains frozen on its last value after the active duration. */
+  where
+  @grd_phase phase=effect
+  then
+  @act_phase phase ≔ held
+  end
+
+end

@@ -1,0 +1,24 @@
+machine ClearFill /* At the end of the transition, fill transition removes the element. */
+
+sees ClearFillCtx
+
+variables
+  phase /* The phase of this step. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is one of the phase constants. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ frozen
+  end
+
+  event clearTransitionFill /* At the end of the transition, fill transition removes the element. */
+  where
+  @grd_phase phase=frozen
+  then
+  @act_phase phase ≔ cleared
+  end
+
+end

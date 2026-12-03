@@ -1,0 +1,32 @@
+machine Crawl_flag /* The same step, with a flag for the after-state. */
+
+refines Crawl
+
+sees CrawlCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  crawlingNote /* Records the after-state. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is retained from the abstract machine. */
+  @typing_flag crawlingNote∈BOOL /* The flag is Boolean. */
+  @glue phase=crawling⇔crawlingNote=TRUE /* The after-state is exactly the flag. */
+
+events
+  event INITIALISATION /* The machine has not yet taken this step. */
+  then
+  @init_phase phase ≔ rest
+  @init_flag crawlingNote ≔ FALSE
+  end
+
+  event crawlText /* textMode crawl moves the text as one line against the primary writing direction. The motion state has no gUFO class. */
+  refines crawlText
+  where
+  @grd_phase phase=rest
+  then
+  @act_phase phase ≔ crawling
+  @act_flag crawlingNote ≔ TRUE
+  end
+
+end
