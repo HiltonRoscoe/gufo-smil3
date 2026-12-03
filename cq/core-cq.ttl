@@ -1,0 +1,136 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/smil#core-cq> a owl:Ontology ;
+    dc:title "gUFO-SMIL 3.0 competency questions"@en ;
+    rdfs:comment "Entailments, asserted disjointness, and inconsistency probes. No open-world negative."@en .
+
+smil:cq-defines a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { smil:smil30Recommendation markup:defines smil:smilLanguage }
+        """ .
+
+smil:cq-presentation-event a cq:Question ;
+    cq:id "presentation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { smil:samplePresentation a gufo:Event }
+        """ .
+
+smil:cq-player-object a cq:Question ;
+    cq:id "player-is-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { smil:samplePlayer a gufo:Object }
+        """ .
+
+smil:cq-aligns a cq:Question ;
+    cq:id "document-aligns-with-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { smil:SmilDocument markup:alignsWith xml1:Document }
+        """ .
+
+smil:cq-locator a cq:Question ;
+    cq:id "locator-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        ASK { smil:sampleLocator a iri:IRI }
+        """ .
+
+smil:cq-xmlid a cq:Question ;
+    cq:id "xmlid-is-mode" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { smil:sampleXmlId a gufo:IntrinsicMode }
+        """ .
+
+smil:cq-profile a cq:Question ;
+    cq:id "profile-is-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX smil: <https://hiltonroscoe.com/ns/gufo/smil#>
+        ASK { smil:sampleDocument a smil:SmilDocument }
+        """ .
+
+smil:cq-disjoint-presentation a cq:Question ;
+    cq:id "presentation-disjoint-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left smil:Presentation ;
+    cq:right smil:SmilElement .
+
+smil:cq-disjoint-link a cq:Question ;
+    cq:id "hyperlink-disjoint-anchor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left smil:Hyperlink ;
+    cq:right smil:AnchorElement .
+
+smil:cq-disjoint-par a cq:Question ;
+    cq:id "par-disjoint-seq" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left smil:ParallelContainer ;
+    cq:right smil:SequenceContainer .
+
+smil:cq-xml11-rules a cq:Question ;
+    cq:id "xml11-character-rules-contradict" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        smil:SmilDocument rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty smil:hasCharacterRules ;
+            owl:hasValue smil:xml11CharacterRules
+        ] .
+        """ .
+
+smil:cq-presentation-not-element a cq:Question ;
+    cq:id "presentation-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+        smil:samplePresentation a smil:SmilElement .
+        """ .

@@ -1,0 +1,23 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Import closure the gate loads first. This file declares no class.
+# The spine imports gUFO and markup only.
+# Media references are iri:IRI. xml:id attributes are xmlid:XmlIdAttribute.
+# Citation properties are bookkeeping. The spine does not import them.
+
+<https://hiltonroscoe.com/ns/gufo/smil#load> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ,
+            <https://hiltonroscoe.com/ns/gufo/iri#> ,
+            <https://hiltonroscoe.com/ns/gufo/xmlid#processing> ,
+            <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-SMIL 3.0 import closure"@en ;
+    rdfs:comment """
+        Loads the spine, the IRI ontology, the xml:id processing module, and the
+        citation vocabulary. No domain class is declared here.
+        This file does not import https://hiltonroscoe.com/ns/gufo/xml#,
+        https://hiltonroscoe.com/ns/gufo/xml11#, https://hiltonroscoe.com/ns/gufo/xmlns#,
+        https://hiltonroscoe.com/ns/gufo/xmlns11#, https://hiltonroscoe.com/ns/gufo/xmlbase#,
+        or https://hiltonroscoe.com/ns/gufo/uri#.
+    """@en .

@@ -1,0 +1,169 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module is not imported by the spine.
+# An owl:imports of a modeledBy IRI is allowed only when citedEdition
+# and modeledEdition are the same string. Those two imports are
+# https://hiltonroscoe.com/ns/gufo/iri# and
+# https://hiltonroscoe.com/ns/gufo/xmlid#processing.
+
+<https://hiltonroscoe.com/ns/gufo/smil#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-SMIL 3.0 citations"@en ;
+    rdfs:comment "Reference rows for Synchronized Multimedia Integration Language (SMIL) 3.0, 1 December 2008. This file imports no modeled specification whose edition string differs."@en .
+
+smil:refXml10 a owl:NamedIndividual ;
+    rdfs:label "XML 1.0, 16 August 2006"@en ;
+    rdfs:comment "T2. Fourth Edition date. Not an import. The modeled document is the Fifth Edition."@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0, 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+smil:refXml11 a owl:NamedIndividual ;
+    rdfs:label "XML 1.1, 16 August 2006"@en ;
+    rdfs:comment "Related, different identity. The character-rule axiom of the modeled document is false of a SMIL document that also conforms as XML 1.0. Not an import."@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.1, 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+smil:refXmlns11 a owl:NamedIndividual ;
+    rdfs:label "Namespaces in XML 1.1, 4 February 2004"@en ;
+    rdfs:comment "T2. The modeled document is the Second Edition of 16 August 2006. Not an import. The Namespaces in XML 1.0 ontology is a different document and is not the target."@en ;
+    cit:citedEdition "Namespaces in XML 1.1, 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+smil:refXmlBase a owl:NamedIndividual ;
+    rdfs:label "XML Base, 27 June 2001"@en ;
+    rdfs:comment "T2. The modeled document is the Second Edition of 28 January 2009. Not an import."@en ;
+    cit:citedEdition "XML Base, 27 June 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+smil:refXmlId a owl:NamedIndividual ;
+    rdfs:label "xml:id, 9 September 2005"@en ;
+    rdfs:comment "T5. Same construct. ontology/structure.ttl imports the processing module."@en ;
+    cit:citedEdition "xml:id Version 1.0, W3C Recommendation 9 September 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlid#processing> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#processing> cit:modeledEdition "xml:id Version 1.0, W3C Recommendation 9 September 2005" .
+
+smil:refIri a owl:NamedIndividual ;
+    rdfs:label "RFC 3987, January 2005"@en ;
+    rdfs:comment "T5. Same construct. ontology/media.ttl imports this ontology. The URI spine is not imported by this repository."@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> .
+
+<https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition "RFC 3987, January 2005" .
+
+smil:refUri a owl:NamedIndividual ;
+    rdfs:label "URI, August 1998"@en ;
+    rdfs:comment "T2. The bibliography names the August 1998 URI syntax and notes that RFC 2396 was obsoleted by RFC 3986. The modeled document is RFC 3986. Not an import."@en ;
+    cit:citedEdition "Uniform Resource Identifiers (URI): Generic Syntax, August 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+smil:refCss2 a owl:NamedIndividual ;
+    rdfs:label "CSS2, 12 May 1998"@en ;
+    rdfs:comment "T4. No ontology of CSS2, 12 May 1998, is on main. gufo-css-core is a wave-10 repository and models a later edition. Not an import."@en ;
+    cit:citedEdition "Cascading Style Sheets, level 2, 12 May 1998" .
+
+smil:refHtml4 a owl:NamedIndividual ;
+    rdfs:label "HTML 4.01, 24 December 1999"@en ;
+    rdfs:comment "T4. gufo-html is wave 10. Not an import."@en ;
+    cit:citedEdition "HTML 4.01 Specification, 24 December 1999" .
+
+smil:refXsl11 a owl:NamedIndividual ;
+    rdfs:label "XSL 1.1, 5 December 2006"@en ;
+    rdfs:comment "T4. No ontology. Not an import."@en ;
+    cit:citedEdition "Extensible Stylesheet Language (XSL) Version 1.1, 5 December 2006" .
+
+smil:refSmil10 a owl:NamedIndividual ;
+    rdfs:label "SMIL 1.0, 15 June 1998"@en ;
+    rdfs:comment "T4. Earlier edition. This module is SMIL 3.0. Not an import."@en ;
+    cit:citedEdition "Synchronized Multimedia Integration Language (SMIL) 1.0, 15 June 1998" .
+
+smil:refSmil20 a owl:NamedIndividual ;
+    rdfs:label "SMIL 2.0 Second Edition, 7 January 2005"@en ;
+    rdfs:comment "T4. Earlier edition. Not an import."@en ;
+    cit:citedEdition "Synchronized Multimedia Integration Language (SMIL 2.0) Second Edition, 7 January 2005" .
+
+smil:refSmil21 a owl:NamedIndividual ;
+    rdfs:label "SMIL 2.1, 13 December 2005"@en ;
+    rdfs:comment "T4. Earlier edition. The module-level bibliography entries are parts of this one recommendation. Not an import."@en ;
+    cit:citedEdition "Synchronized Multimedia Integration Language (SMIL 2.1), 13 December 2005" .
+
+smil:refFtp a owl:NamedIndividual ;
+    rdfs:label "RFC 959, October 1985"@en ;
+    rdfs:comment "T4. No protocol class."@en ;
+    cit:citedEdition "RFC 959, October 1985" .
+
+smil:refHttp a owl:NamedIndividual ;
+    rdfs:label "RFC 2068, January 1997"@en ;
+    rdfs:comment "T4. No protocol class."@en ;
+    cit:citedEdition "RFC 2068, January 1997" .
+
+smil:refRtsp a owl:NamedIndividual ;
+    rdfs:label "RFC 2326, April 1998"@en ;
+    rdfs:comment "T4. No protocol class."@en ;
+    cit:citedEdition "RFC 2326, April 1998" .
+
+smil:refRfc2119 a owl:NamedIndividual ;
+    rdfs:label "RFC 2119, March 1997"@en ;
+    rdfs:comment "T4. Keyword meanings stay in the markup vocabulary. No keyword class."@en ;
+    cit:citedEdition "RFC 2119, March 1997" .
+
+smil:refAuthoritativeMetadata a owl:NamedIndividual ;
+    rdfs:label "Authoritative Metadata, 25 February 2004"@en ;
+    rdfs:comment "T4. TAG finding. No class."@en ;
+    cit:citedEdition "Authoritative Metadata, 25 February 2004" .
+
+smil:refXpath10 a owl:NamedIndividual ;
+    rdfs:label "XPath 1.0"@en ;
+    rdfs:comment "T4. Section 13.3 is informative. Not an import. The expression language is not axiomatized as XPath."@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" .
+
+smil:refXforms10 a owl:NamedIndividual ;
+    rdfs:label "XForms 1.0"@en ;
+    rdfs:comment "T4. Section 13.3 is informative. gufo-xforms11 is wave 10. Not an import."@en ;
+    cit:citedEdition "XForms 1.0, 14 October 2003" .
+
+smil:refXslt a owl:NamedIndividual ;
+    rdfs:label "XSLT 1.0 and XSLT 2.0"@en ;
+    rdfs:comment "T4. Section 13.3 is informative. Not an import."@en ;
+    cit:citedEdition "XSL Transformations (XSLT), 16 November 1999" .
+
+smil:refDiselect a owl:NamedIndividual ;
+    rdfs:label "DISelect 1.0"@en ;
+    rdfs:comment "T4. Section 13.3 is informative. Not an import."@en ;
+    cit:citedEdition "Content Selection for Device Independence (DISelect) 1.0" .
+
+smil:refXhtmlMod a owl:NamedIndividual ;
+    rdfs:label "XHTML Modularization"@en ;
+    rdfs:comment "T4. Section 2.7 is informative. gufo-xhtml-mod is wave 10. Not an import."@en ;
+    cit:citedEdition "Modularization of XHTML" .
+
+smil:refXlink a owl:NamedIndividual ;
+    rdfs:label "XLink"@en ;
+    rdfs:comment "Section 9.4 is informative. A SMIL hyperlink is a relator. gufo-xlink11 is not imported."@en ;
+    cit:citedEdition "XML Linking Language (XLink)" .
+
+smil:refXpointer a owl:NamedIndividual ;
+    rdfs:label "XPointer"@en ;
+    rdfs:comment "Section 9.4 is informative. Not an import."@en ;
+    cit:citedEdition "XPointer Framework" .
+
+smil:refDom a owl:NamedIndividual ;
+    rdfs:label "DOM"@en ;
+    rdfs:comment "T4. gufo-dom is wave 10. Not an import. The IDL is recorded."@en ;
+    cit:citedEdition "Document Object Model" .

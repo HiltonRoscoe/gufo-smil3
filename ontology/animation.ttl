@@ -1,0 +1,80 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Animation module. The element is not the animation. The effect function
+# F(t,u) is recorded. This is the module a timed-text ontology cites.
+
+<https://hiltonroscoe.com/ns/gufo/smil#animation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 animation"@en ;
+    rdfs:comment "Animation elements and the animation event. The interpolation function is recorded."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:AnimationElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimedElement, smil:SmilElement ;
+    owl:disjointWith smil:AnimationMediaElement, smil:AnimationRun ;
+    rdfs:label "animation element"@en ;
+    skos:definition "A timed element that targets an attribute of another element."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The element is not the animation event."@en ;
+    cov:clauseNumber "12.7" .
+
+smil:AnimateElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnimationElement, smil:SmilElement ;
+    rdfs:label "animate element"@en ;
+    skos:definition "An animation element that changes a target attribute."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "12.7" .
+
+smil:SetElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnimationElement, smil:SmilElement ;
+    rdfs:label "set element"@en ;
+    skos:definition "An animation element that sets a target attribute to one value."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "12.7" .
+
+smil:AnimateMotionElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnimationElement, smil:SmilElement ;
+    rdfs:label "animateMotion element"@en ;
+    skos:definition "An animation element that moves a target."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "12.7" .
+
+smil:AnimateColorElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:AnimationElement, smil:SmilElement ;
+    rdfs:label "animateColor element"@en ;
+    skos:definition "An animation element that changes a color."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "12.7" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members ( smil:AnimateElement smil:SetElement smil:AnimateMotionElement smil:AnimateColorElement ) ] .
+
+smil:AnimationRun a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith smil:AnimationElement, smil:SmilElement ;
+    rdfs:label "animation"@en ;
+    skos:definition "The continuous change of a target attribute over an interval."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The change is not the element. The effect function is recorded on leaf 12.4-function."@en ;
+    cov:clauseNumber "12.4" .
+
+smil:hasAnimationTarget a owl:ObjectProperty ;
+    rdfs:domain smil:AnimationElement ;
+    rdfs:range smil:SmilElement ;
+    rdfs:label "has animation target"@en .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:sampleAnimate a smil:AnimateElement ;
+    smil:hasElementType smil:AnimateElement ;
+    smil:hasAnimationTarget smil:sampleVideo ;
+    rdfs:label "sample animate element"@en .
+
+smil:sampleAnimation a smil:AnimationRun ;
+    rdfs:label "sample animation"@en .

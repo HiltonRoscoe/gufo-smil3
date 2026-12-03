@@ -1,0 +1,355 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Leaf manifest for the scoped claim in docs/clause-map.md.
+# This file is not imported by the spine.
+
+smil:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "About SMIL 3.0"@en .
+
+smil:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "The SMIL 3.0 Modules"@en .
+
+smil:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Structure"@en .
+
+smil:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Media Object"@en .
+
+smil:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Timing and Synchronization"@en .
+
+smil:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Content Control"@en .
+
+smil:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Layout"@en .
+
+smil:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 smilText"@en .
+
+smil:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Linking"@en .
+
+smil:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Metainformation"@en .
+
+smil:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Transition Effects"@en .
+
+smil:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Animation"@en .
+
+smil:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 State"@en .
+
+smil:Clause-14 a cov:Clause ;
+    cov:clauseNumber "14" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Time Manipulations"@en .
+
+smil:Clause-15 a cov:Clause ;
+    cov:clauseNumber "15" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 DOM"@en .
+
+smil:Clause-16 a cov:Clause ;
+    cov:clauseNumber "16" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Scalability Framework"@en .
+
+smil:Clause-17 a cov:Clause ;
+    cov:clauseNumber "17" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Language Profile"@en .
+
+smil:Clause-18 a cov:Clause ;
+    cov:clauseNumber "18" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 UnifiedMobile Profile"@en .
+
+smil:Clause-19 a cov:Clause ;
+    cov:clauseNumber "19" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 DAISY Profile"@en .
+
+smil:Clause-20 a cov:Clause ;
+    cov:clauseNumber "20" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 Tiny Profile"@en .
+
+smil:Clause-21 a cov:Clause ;
+    cov:clauseNumber "21" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 smilText Profile"@en .
+
+smil:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P1" ;
+    rdfs:label "SMIL 3.0 DTDs"@en .
+
+smil:Clause-1-6 a cov:Clause ;
+    cov:clauseNumber "1.6" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-2-5-1 a cov:Clause ;
+    cov:clauseNumber "2.5.1" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-2-5-2 a cov:Clause ;
+    cov:clauseNumber "2.5.2" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-2-6 a cov:Clause ;
+    cov:clauseNumber "2.6" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-2-7 a cov:Clause ;
+    cov:clauseNumber "2.7" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-4-8 a cov:Clause ;
+    cov:clauseNumber "4.8" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-4-10 a cov:Clause ;
+    cov:clauseNumber "4.10" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-5-4-3 a cov:Clause ;
+    cov:clauseNumber "5.4.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-5-4-4 a cov:Clause ;
+    cov:clauseNumber "5.4.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-5-4-5 a cov:Clause ;
+    cov:clauseNumber "5.4.5" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-5-4-5-active a cov:Clause ;
+    cov:clauseNumber "5.4.5-active" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-5-6 a cov:Clause ;
+    cov:clauseNumber "5.6" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-6-3 a cov:Clause ;
+    cov:clauseNumber "6.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-7-4 a cov:Clause ;
+    cov:clauseNumber "7.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-8-3 a cov:Clause ;
+    cov:clauseNumber "8.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-8-5 a cov:Clause ;
+    cov:clauseNumber "8.5" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-9-4 a cov:Clause ;
+    cov:clauseNumber "9.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-9-4-xlink a cov:Clause ;
+    cov:clauseNumber "9.4-xlink" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-9-7 a cov:Clause ;
+    cov:clauseNumber "9.7" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-10-3 a cov:Clause ;
+    cov:clauseNumber "10.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-11-4 a cov:Clause ;
+    cov:clauseNumber "11.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-11-10 a cov:Clause ;
+    cov:clauseNumber "11.10" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-12-4 a cov:Clause ;
+    cov:clauseNumber "12.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-12-4-function a cov:Clause ;
+    cov:clauseNumber "12.4-function" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-12-7 a cov:Clause ;
+    cov:clauseNumber "12.7" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-13-3 a cov:Clause ;
+    cov:clauseNumber "13.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-13-5 a cov:Clause ;
+    cov:clauseNumber "13.5" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-13-5-eval a cov:Clause ;
+    cov:clauseNumber "13.5-eval" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-13-6 a cov:Clause ;
+    cov:clauseNumber "13.6" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-14-3 a cov:Clause ;
+    cov:clauseNumber "14.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-15-3 a cov:Clause ;
+    cov:clauseNumber "15.3" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-16-4 a cov:Clause ;
+    cov:clauseNumber "16.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-16-4-css a cov:Clause ;
+    cov:clauseNumber "16.4-css" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-17-4 a cov:Clause ;
+    cov:clauseNumber "17.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-18-4 a cov:Clause ;
+    cov:clauseNumber "18.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-19-4 a cov:Clause ;
+    cov:clauseNumber "19.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-20-4 a cov:Clause ;
+    cov:clauseNumber "20.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-21-4 a cov:Clause ;
+    cov:clauseNumber "21.4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+
+smil:Clause-errata a cov:Clause ;
+    cov:clauseNumber "errata" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P1" .
+

@@ -1,0 +1,154 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Timing. par, seq, and excl are time containers. A presentation is an event.
+# The player is an object. The active-duration algorithm is recorded, not a class.
+
+<https://hiltonroscoe.com/ns/gufo/smil#timing> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 timing"@en ;
+    rdfs:comment "Time containers, time values, the presentation event, and the player."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:TimedElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "timed element"@en ;
+    skos:definition "A SMIL element that has a begin, a duration, and an end in the timing model."@en ;
+    rdfs:comment "Particular: object, through smil:SmilElement. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.4.4" .
+
+smil:TimeContainer a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimedElement, smil:SmilElement ;
+    rdfs:label "time container"@en ;
+    skos:definition "A timed element that schedules its children."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A media element with timed children uses par semantics. That fact is not a subclass, because a media element is not always a time container."@en ;
+    cov:clauseNumber "5.4.4" .
+
+smil:ParallelContainer a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimeContainer, smil:SmilElement ;
+    rdfs:label "par container"@en ;
+    skos:definition "A time container whose children are scheduled in parallel."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.4.4" .
+
+smil:SequenceContainer a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimeContainer, smil:SmilElement ;
+    rdfs:label "seq container"@en ;
+    skos:definition "A time container whose children are scheduled in sequence."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The child order is a sequence. OWL 2 DL does not state that order."@en ;
+    cov:clauseNumber "5.4.4" .
+
+smil:ExclusiveContainer a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimeContainer, smil:SmilElement ;
+    rdfs:label "excl container"@en ;
+    skos:definition "A time container whose children are exclusive."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "5.4.4" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members ( smil:ParallelContainer smil:SequenceContainer smil:ExclusiveContainer ) ] .
+
+smil:ParallelContainer owl:disjointWith smil:SequenceContainer, smil:ExclusiveContainer .
+smil:SequenceContainer owl:disjointWith smil:ExclusiveContainer .
+
+smil:PriorityClassElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "priorityClass element"@en ;
+    skos:definition "An element that groups children of an exclusive container by priority."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. It is not itself a time container."@en ;
+    cov:clauseNumber "5.4.4" .
+
+smil:TimeValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith gufo:Object ;
+    rdfs:label "time value"@en ;
+    skos:definition "A value that states when a timed element begins or ends."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clock and offset grammars are not axiomatized."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:ClockValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "clock value"@en ;
+    skos:definition "A time value written as a clock time."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:OffsetValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "offset value"@en ;
+    skos:definition "A time value written as an offset from a syncbase."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:EventValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "event value"@en ;
+    skos:definition "A time value that names an event and an optional offset."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value is not the event."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:SyncbaseValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "syncbase value"@en ;
+    skos:definition "A time value resolved against another element's begin or end."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:WallclockValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "wallclock value"@en ;
+    skos:definition "A time value tied to a wall clock."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:MediaMarkerValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "media marker value"@en ;
+    skos:definition "A time value that names a marker in a media object."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+smil:IndefiniteValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf smil:TimeValue ;
+    rdfs:label "indefinite value"@en ;
+    skos:definition "A time value that leaves the end unresolved."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4.3" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members ( smil:ClockValue smil:OffsetValue smil:EventValue smil:SyncbaseValue
+            smil:WallclockValue smil:MediaMarkerValue smil:IndefiniteValue ) ] .
+
+smil:Presentation a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith smil:SmilDocument, smil:SmilElement, smil:Player ;
+    rdfs:label "presentation"@en ;
+    skos:definition "The timed showing of one SMIL document."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The showing is not the document and not the player."@en ;
+    cov:clauseNumber "5.4.5" .
+
+smil:Player a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "SMIL player"@en ;
+    skos:definition "A software player that shows a SMIL document."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a player is not a functional complex of physical parts, not a collection, and not a quantity. The showing is smil:Presentation."@en ;
+    cov:clauseNumber "4.4" .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:samplePar a smil:ParallelContainer ;
+    smil:hasElementType smil:ParallelContainer ;
+    rdfs:label "sample par"@en .
+
+smil:samplePresentation a smil:Presentation ;
+    rdfs:label "sample presentation"@en .
+
+smil:samplePlayer a smil:Player ;
+    rdfs:label "sample player"@en .

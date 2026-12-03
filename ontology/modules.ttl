@@ -1,0 +1,118 @@
+@prefix smil: <https://hiltonroscoe.com/ns/gufo/smil#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Content control, smilText, metadata, transitions, state, and playback speed.
+# CSS cascade, DOM IDL, DTD expansion, the transition taxonomy, and expression
+# evaluation are recorded. No CSS class, no DOM class, and no XPath class.
+
+<https://hiltonroscoe.com/ns/gufo/smil#modules> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/smil#> ;
+    dc:title "gUFO-SMIL 3.0 remaining modules"@en ;
+    rdfs:comment "Switch, smilText, metadata, transitions, state, and playback speed."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+smil:SwitchElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "switch element"@en ;
+    skos:definition "An element that selects one child whose tests succeed."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. First-match order is not an OWL class axiom."@en ;
+    cov:clauseNumber "6.3" .
+
+smil:SmilTextElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:TimedElement, smil:SmilElement ;
+    rdfs:label "smilText element"@en ;
+    skos:definition "A timed element that contains text rendered by the smilText model."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The smilText profile uses this element as its root."@en ;
+    cov:clauseNumber "8.3" .
+
+smil:MetaElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    rdfs:label "meta element"@en ;
+    skos:definition "An element that carries one name and value pair of metadata."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "10.3" .
+
+smil:MetadataElement a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    owl:disjointWith smil:MetaElement ;
+    rdfs:label "metadata element"@en ;
+    skos:definition "An element that carries metadata from another vocabulary."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. RDF is not imported."@en ;
+    cov:clauseNumber "10.3" .
+
+smil:TransitionDefinition a owl:Class, gufo:SubKind, smil:ElementType ;
+    rdfs:subClassOf smil:SmilElement ;
+    owl:disjointWith smil:TransitionRun ;
+    rdfs:label "transition element"@en ;
+    skos:definition "An element that defines a transition type for later use."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The definition is not the transition."@en ;
+    cov:clauseNumber "11.4" .
+
+smil:TransitionRun a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith smil:TransitionDefinition, smil:SmilElement ;
+    rdfs:label "transition"@en ;
+    skos:definition "The visual change from one presentation state to the next."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The taxonomy tables are recorded on leaf 11.10."@en ;
+    cov:clauseNumber "11.4" .
+
+smil:ExprAttribute a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "expr attribute"@en ;
+    skos:definition "An intrinsic mode whose value is an expression tested while the document is shown."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. Evaluation at runtime is recorded on leaf 13.5-eval. The expression language is not an XPath class."@en ;
+    cov:clauseNumber "13.5" .
+
+smil:UserState a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith smil:SmilDocument ;
+    rdfs:label "user state"@en ;
+    skos:definition "A functional complex of data values that a SMIL document reads and writes."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Section 13.3 is informative and is not an import of XPath or XForms."@en ;
+    cov:clauseNumber "13.6" .
+
+smil:PlaybackSpeed a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "playback speed"@en ;
+    skos:definition "The quality of a timed element that scales its playback."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The time-filter function is not an OWL class axiom."@en ;
+    cov:clauseNumber "14.3" .
+
+smil:hasSpeedValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain smil:PlaybackSpeed ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "speed value"@en .
+
+smil:PlaybackSpeed rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty smil:hasSpeedValue ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+smil:hasElementType a owl:ObjectProperty .
+
+smil:sampleSwitch a smil:SwitchElement ;
+    smil:hasElementType smil:SwitchElement ;
+    rdfs:label "sample switch"@en .
+
+smil:sampleText a smil:SmilTextElement ;
+    smil:hasElementType smil:SmilTextElement ;
+    rdfs:label "sample smilText"@en .
+
+smil:sampleExpr a smil:ExprAttribute ;
+    gufo:inheresIn smil:sampleSwitch ;
+    rdfs:label "sample expr"@en .
+
+smil:sampleSpeed a smil:PlaybackSpeed ;
+    gufo:inheresIn smil:sampleVideo ;
+    smil:hasSpeedValue "1.0"^^xsd:decimal ;
+    rdfs:label "sample playback speed"@en .
